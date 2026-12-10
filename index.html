@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="해커스 JLPT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f8fafc" />
+  <title>해커스 JLPT N5~N3 단어장 (DAY 16~23)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --danger: #e11d48;
+      --danger-hover: #be123c;
+      --danger-soft: #fff1f2;
+      --amber: #f59e0b;
+      --amber-soft: #fffbeb;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Meiryo", sans-serif;
+      overscroll-behavior: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      min-height: 100dvh;
+      max-width: 560px;
+      margin: 0 auto;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sound-test-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sound-test-btn:active {
+      transform: scale(0.96);
+      background: var(--surface-soft);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Chapter & Toggles */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chapter-select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--surface);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 36px 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
+    }
+
+    .chapter-select:focus {
+      border-color: var(--primary);
+    }
+
+    .toggles-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .toggle-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .toggle-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px 14px 16px;
+      min-height: 0;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    /* Study View */
+    .study-view {
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .word-card {
+      position: relative;
+      flex: 1;
+      min-height: 290px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Touch Zones Left 25% / Right 25% */
+    .nav-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 25%;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0 12px;
+      color: rgba(148, 163, 184, 0.55);
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .nav-zone.left {
+      left: 0;
+      justify-content: flex-start;
+    }
+
+    .nav-zone.right {
+      right: 0;
+      justify-content: flex-end;
+    }
+
+    .nav-zone:active {
+      background: rgba(79, 70, 229, 0.06);
+      color: var(--primary);
+    }
+
+    .nav-tri {
+      font-size: 20px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Card Top Bar */
+    .card-top {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 4px;
+      pointer-events: none;
+    }
+
+    .card-top-left, .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .progress-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: var(--surface-soft);
+    }
+
+    .word-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .fav-btn.active {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    /* Card Center Word */
+    .card-center {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 44px;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .word-reading {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 24px;
+      letter-spacing: 0.02em;
+      word-break: keep-all;
+      transition: opacity 0.15s ease;
+    }
+
+    .word-reading.hidden-text {
+      opacity: 0;
+    }
+
+    .word-main {
+      font-size: clamp(28px, 8.8vw, 46px);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      word-break: keep-all;
+      letter-spacing: -0.01em;
+    }
+
+    .word-meaning {
+      margin-top: 6px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-sub);
+      line-height: 1.45;
+      word-break: keep-all;
+      min-height: 26px;
+      max-width: 100%;
+      transition: opacity 0.15s ease;
+    }
+
+    .word-meaning.hidden-text {
+      opacity: 0;
+    }
+
+    /* Card Bottom Play Button */
+    .card-bottom {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px 16px;
+      pointer-events: none;
+    }
+
+    .play-btn {
+      pointer-events: auto;
+      min-width: 172px;
+      height: 46px;
+      border: none;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.96);
+    }
+
+    .play-btn.playing {
+      background: var(--danger);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.28);
+    }
+
+    .status-line {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-height: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+    }
+
+    .status-dot.live {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    /* Bottom Controls Panel */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      min-width: 58px;
+    }
+
+    .seg-group {
+      flex: 1;
+      display: grid;
+      gap: 6px;
+    }
+
+    .seg-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .seg-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .all-options-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .all-options-box.visible {
+      display: flex;
+    }
+
+    /* List View */
+    .list-view {
+      gap: 10px;
+    }
+
+    .list-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .count-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 7px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-bottom: 12px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+
+    .list-item:active {
+      background: var(--surface-soft);
+    }
+
+    .list-item.current {
+      border-color: var(--primary-border);
+      background: #f5f7ff;
+    }
+
+    .list-item-main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .list-item-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .list-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .list-kanji {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .list-reading {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .list-meaning {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .list-hidden {
+      display: none;
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.92);
+    }
+
+    .mini-btn.fav-on {
+      color: var(--amber);
+      background: var(--amber-soft);
+      border-color: #fde68a;
+    }
+
+    .empty-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(15, 23, 42, 0.9);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 99;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <span class="brand-title">해커스 JLPT N5~N3</span>
+          <span class="brand-sub">DAY 16~23</span>
+        </div>
+        <button type="button" id="soundTestBtn" class="sound-test-btn">🔊 소리 테스트</button>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" id="tabStudy" class="tab-btn active" role="tab" aria-selected="true">카드 학습</button>
+        <button type="button" id="tabList" class="tab-btn" role="tab" aria-selected="false">전체 목록</button>
+      </nav>
+
+      <div class="toolbar">
+        <select id="chapterSelect" class="chapter-select" aria-label="챕터 선택"></select>
+        <div class="toggles-row">
+          <button type="button" id="toggleMeaning" class="toggle-chip">뜻 가리기</button>
+          <button type="button" id="toggleFurigana" class="toggle-chip">후리가나 숨김</button>
+          <button type="button" id="toggleShuffle" class="toggle-chip">랜덤 섞기</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Study View -->
+      <section id="studyView" class="view study-view active">
+        <div id="wordCard" class="word-card">
+          <button type="button" id="prevZone" class="nav-zone left" aria-label="이전 단어">
+            <span class="nav-tri">◀</span>
+          </button>
+          <button type="button" id="nextZone" class="nav-zone right" aria-label="다음 단어">
+            <span class="nav-tri">▶</span>
+          </button>
+
+          <div class="card-top">
+            <div class="card-top-left">
+              <span id="progressPill" class="progress-pill">1 / 312</span>
+              <button type="button" id="resetPosBtn" class="icon-btn" title="처음 단어로" aria-label="처음 단어로">↺</button>
+            </div>
+            <div class="card-top-right">
+              <span id="wordMeta" class="word-meta">DAY 16 · #1146</span>
+              <button type="button" id="favBtn" class="fav-btn" title="즐겨찾기" aria-label="즐겨찾기">★</button>
+            </div>
+          </div>
+
+          <div class="card-center">
+            <div id="wordReading" class="word-reading">ほんじつ</div>
+            <div id="wordMain" class="word-main">本日</div>
+            <div id="wordMeaning" class="word-meaning">오늘, 금일</div>
+          </div>
+
+          <div class="card-bottom">
+            <button type="button" id="playBtn" class="play-btn">▶ 학습 시작</button>
+            <div class="status-line">
+              <span id="statusDot" class="status-dot"></span>
+              <span id="statusText">대기 중 · 좌/우 터치로 이동</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="control-group">
+            <span class="control-label">반복 간격</span>
+            <div class="seg-group seg-2" id="intervalGroup">
+              <button type="button" class="seg-btn" data-interval="0.7">0.7초</button>
+              <button type="button" class="seg-btn active" data-interval="1">1초</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">반복 모드</span>
+            <div class="seg-group seg-2" id="modeGroup">
+              <button type="button" class="seg-btn active" data-mode="single">한 단어 반복</button>
+              <button type="button" class="seg-btn" data-mode="all">전체 단어 반복</button>
+            </div>
+          </div>
+
+          <div id="allOptionsBox" class="all-options-box">
+            <div class="control-group">
+              <span class="control-label">단어 횟수</span>
+              <div class="seg-group seg-3" id="allRepeatGroup">
+                <button type="button" class="seg-btn" data-repeat="1">1회</button>
+                <button type="button" class="seg-btn active" data-repeat="2">2회</button>
+                <button type="button" class="seg-btn" data-repeat="3">3회</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span class="control-label">끝 도달 시</span>
+              <div class="seg-group seg-2" id="allEndGroup">
+                <button type="button" class="seg-btn active" data-end="loop">무한 반복</button>
+                <button type="button" class="seg-btn" data-end="stop">1회독 종료</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full List View -->
+      <section id="listView" class="view list-view">
+        <div class="list-top">
+          <input type="search" id="searchInput" class="search-input" placeholder="번호, 한자, 히라가나, 뜻 검색..." autocomplete="off" />
+          <span id="listCountBadge" class="count-badge">312단어</span>
+        </div>
+        <div id="wordList" class="word-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WORDS = [{"id": 1146, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "本日", "reading": "ほんじつ", "meaning": "오늘, 금일"}, {"id": 1147, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明日", "reading": "あす", "meaning": "내일, 가까운 미래"}, {"id": 1148, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "前日", "reading": "ぜんじつ", "meaning": "전날"}, {"id": 1149, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "当日", "reading": "とうじつ", "meaning": "당일"}, {"id": 1150, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌日", "reading": "よくじつ", "meaning": "다음날, 익일"}, {"id": 1151, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後日", "reading": "ごじつ", "meaning": "후일(앞으로 다가올 날)"}, {"id": 1152, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "半日", "reading": "はんにち", "meaning": "한나절(하루의 반)"}, {"id": 1153, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "平日", "reading": "へいじつ", "meaning": "평일"}, {"id": 1154, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "中旬", "reading": "ちゅうじゅん", "meaning": "중순"}, {"id": 1155, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "月日", "reading": "がっぴ", "meaning": "월일"}, {"id": 1156, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "年中", "reading": "ねんじゅう", "meaning": "항상, 늘, 연중"}, {"id": 1157, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "次の年", "reading": "つぎのとし", "meaning": "다음 해"}, {"id": 1158, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌年", "reading": "よくねん", "meaning": "이듬해, 내년"}, {"id": 1159, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後で", "reading": "あとで", "meaning": "나중에"}, {"id": 1160, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "以降", "reading": "いこう", "meaning": "이후"}, {"id": 1161, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "直後", "reading": "ちょくご", "meaning": "직후"}, {"id": 1162, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後期", "reading": "こうき", "meaning": "(일정 기간을 둘 혹은 셋으로 나눴을 때 가장) 뒤의 시기, 후기"}, {"id": 1163, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "早速", "reading": "さっそく", "meaning": "즉시"}, {"id": 1164, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "さっき", "meaning": "아까, 조금 전"}, {"id": 1165, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "少し前に", "reading": "すこしまえに", "meaning": "조금 전에"}, {"id": 1166, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たまたま", "meaning": "우연히, 때마침"}, {"id": 1167, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たった", "meaning": "단, 겨우"}, {"id": 1168, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "しばらく", "meaning": "잠시, 잠깐, 오래간만"}, {"id": 1169, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "この頃", "reading": "このごろ", "meaning": "요즘"}, {"id": 1170, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "とっくに", "meaning": "벌써, 훨씬 전에"}, {"id": 1171, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "朝晩", "reading": "あさばん", "meaning": "아침저녁"}, {"id": 1172, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "経つ", "reading": "たつ", "meaning": "(시간이) 지나다, 경과하다"}, {"id": 1173, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "過ぎる", "reading": "すぎる", "meaning": "(시간, 장소를) 지나다"}, {"id": 1174, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明ける", "reading": "あける", "meaning": "(기간이) 끝나다, (날이) 밝다"}, {"id": 1175, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "夜が明ける", "reading": "よがあける", "meaning": "날이 새다, 밤이 밝아지다"}, {"id": 1176, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "数字", "reading": "すうじ", "meaning": "숫자"}, {"id": 1177, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "秒", "reading": "びょう", "meaning": "초"}, {"id": 1178, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "複数", "reading": "ふくすう", "meaning": "여러 개, 복수"}, {"id": 1179, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "約", "reading": "やく", "meaning": "약(어떤 수량에 가까운 정도)"}, {"id": 1180, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "およそ", "meaning": "대략, 약 / 대강, 대충"}, {"id": 1181, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "倍", "reading": "ばい", "meaning": "배, 2배"}, {"id": 1182, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "程度", "reading": "ていど", "meaning": "정도"}, {"id": 1183, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "余る", "reading": "あまる", "meaning": "남다, 넘치다"}, {"id": 1184, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "分ける", "reading": "わける", "meaning": "나누다"}, {"id": 1185, "day": "DAY 17", "topic": "인간관계", "kanji": "娘", "reading": "むすめ", "meaning": "딸"}, {"id": 1186, "day": "DAY 17", "topic": "인간관계", "kanji": "息子", "reading": "むすこ", "meaning": "아들"}, {"id": 1187, "day": "DAY 17", "topic": "인간관계", "kanji": "家内", "reading": "かない", "meaning": "아내"}, {"id": 1188, "day": "DAY 17", "topic": "인간관계", "kanji": "夫人", "reading": "ふじん", "meaning": "부인"}, {"id": 1189, "day": "DAY 17", "topic": "인간관계", "kanji": "夫婦", "reading": "ふうふ", "meaning": "부부"}, {"id": 1190, "day": "DAY 17", "topic": "인간관계", "kanji": "孫", "reading": "まご", "meaning": "손자"}, {"id": 1191, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "めい", "meaning": "조카딸"}, {"id": 1192, "day": "DAY 17", "topic": "인간관계", "kanji": "親しい", "reading": "したしい", "meaning": "친하다, 가깝다"}, {"id": 1193, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "ばらばら", "meaning": "뿔뿔이 (관련어: ばらばらだ 제각기 다르다, 여기저기 흩어져 있다)"}, {"id": 1194, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "しゃべる", "meaning": "수다 떨다, 말하다"}, {"id": 1195, "day": "DAY 17", "topic": "인간관계", "kanji": "自慢", "reading": "じまん", "meaning": "자랑"}, {"id": 1196, "day": "DAY 17", "topic": "인간관계", "kanji": "友情", "reading": "ゆうじょう", "meaning": "우정"}, {"id": 1197, "day": "DAY 17", "topic": "인간관계", "kanji": "交際", "reading": "こうさい", "meaning": "교제"}, {"id": 1198, "day": "DAY 17", "topic": "인간관계", "kanji": "仲間", "reading": "なかま", "meaning": "동료, 친구"}, {"id": 1199, "day": "DAY 17", "topic": "인간관계", "kanji": "後輩", "reading": "こうはい", "meaning": "후배"}, {"id": 1200, "day": "DAY 17", "topic": "인간관계", "kanji": "同期", "reading": "どうき", "meaning": "동기(같은 연도에 입학·입사한 사람)"}, {"id": 1201, "day": "DAY 17", "topic": "인간관계", "kanji": "得る", "reading": "える", "meaning": "얻다"}, {"id": 1202, "day": "DAY 17", "topic": "인간관계", "kanji": "支える", "reading": "ささえる", "meaning": "지지하다, 버티다"}, {"id": 1203, "day": "DAY 17", "topic": "인간관계", "kanji": "信じる", "reading": "しんじる", "meaning": "믿다"}, {"id": 1204, "day": "DAY 17", "topic": "인간관계", "kanji": "結ぶ", "reading": "むすぶ", "meaning": "맺다, 묶다, 잇다"}, {"id": 1205, "day": "DAY 17", "topic": "인간관계", "kanji": "期待", "reading": "きたい", "meaning": "기대"}, {"id": 1206, "day": "DAY 17", "topic": "인간관계", "kanji": "頼る", "reading": "たよる", "meaning": "의지하다"}, {"id": 1207, "day": "DAY 17", "topic": "인간관계", "kanji": "事情", "reading": "じじょう", "meaning": "사정"}, {"id": 1208, "day": "DAY 17", "topic": "인간관계", "kanji": "お互いに", "reading": "おたがいに", "meaning": "서로"}, {"id": 1209, "day": "DAY 17", "topic": "인간관계", "kanji": "知り合う", "reading": "しりあう", "meaning": "알게 되다, 아는 사이가 되다 (관련어: 知り合い しりあい 아는 사람, 지인)"}, {"id": 1210, "day": "DAY 17", "topic": "인간관계", "kanji": "怒鳴る", "reading": "どなる", "meaning": "고함치다, 호통치다"}, {"id": 1211, "day": "DAY 17", "topic": "인간관계", "kanji": "個人", "reading": "こじん", "meaning": "개인"}, {"id": 1212, "day": "DAY 17", "topic": "인간관계", "kanji": "相手", "reading": "あいて", "meaning": "상대"}, {"id": 1213, "day": "DAY 17", "topic": "인간관계", "kanji": "他人", "reading": "たにん", "meaning": "타인"}, {"id": 1214, "day": "DAY 17", "topic": "인간관계", "kanji": "知人", "reading": "ちじん", "meaning": "지인"}, {"id": 1215, "day": "DAY 17", "topic": "인간관계", "kanji": "信用", "reading": "しんよう", "meaning": "신용"}, {"id": 1216, "day": "DAY 17", "topic": "인간관계", "kanji": "信頼", "reading": "しんらい", "meaning": "신뢰"}, {"id": 1217, "day": "DAY 17", "topic": "인간관계", "kanji": "深まる", "reading": "ふかまる", "meaning": "깊어지다"}, {"id": 1218, "day": "DAY 17", "topic": "인간관계", "kanji": "別れる", "reading": "わかれる", "meaning": "헤어지다 (관련어: 別れ わかれ 헤어짐, 이별)"}, {"id": 1219, "day": "DAY 17", "topic": "인간관계", "kanji": "申し訳ない", "reading": "もうしわけない", "meaning": "미안하다, 죄송하다"}, {"id": 1220, "day": "DAY 17", "topic": "인간관계", "kanji": "各自", "reading": "かくじ", "meaning": "각자"}, {"id": 1221, "day": "DAY 17", "topic": "인간관계", "kanji": "迷惑", "reading": "めいわく", "meaning": "민폐, 성가심 (관련어: 迷惑だ めいわくだ 민폐이다, 성가시다)"}, {"id": 1222, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おわびする", "meaning": "사과하다"}, {"id": 1223, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おじゃまする", "meaning": "방문하다, 실례하다"}, {"id": 1224, "day": "DAY 18", "topic": "일상생활", "kanji": "日常", "reading": "にちじょう", "meaning": "일상"}, {"id": 1225, "day": "DAY 18", "topic": "일상생활", "kanji": "暮らす", "reading": "くらす", "meaning": "살다, 생활하다 (관련어: 暮らし くらし 생활)"}, {"id": 1226, "day": "DAY 18", "topic": "일상생활", "kanji": "一人暮らし", "reading": "ひとりぐらし", "meaning": "혼자 삶, 독신 생활"}, {"id": 1227, "day": "DAY 18", "topic": "일상생활", "kanji": "普段", "reading": "ふだん", "meaning": "평소"}, {"id": 1228, "day": "DAY 18", "topic": "일상생활", "kanji": "常に", "reading": "つねに", "meaning": "항상"}, {"id": 1229, "day": "DAY 18", "topic": "일상생활", "kanji": "基本的だ", "reading": "きほんてきだ", "meaning": "기본적이다"}, {"id": 1230, "day": "DAY 18", "topic": "일상생활", "kanji": "偶然", "reading": "ぐうぜん", "meaning": "우연히, 우연"}, {"id": 1231, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっくり", "meaning": "몽땅, 그대로"}, {"id": 1232, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "うっかり", "meaning": "깜빡, 무심코"}, {"id": 1233, "day": "DAY 18", "topic": "일상생활", "kanji": "癖", "reading": "くせ", "meaning": "버릇, 습관"}, {"id": 1234, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっと", "meaning": "살짝"}, {"id": 1235, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "こっそり", "meaning": "살며시, 가만히, 몰래"}, {"id": 1236, "day": "DAY 18", "topic": "일상생활", "kanji": "睡眠", "reading": "すいみん", "meaning": "수면"}, {"id": 1237, "day": "DAY 18", "topic": "일상생활", "kanji": "映る", "reading": "うつる", "meaning": "비치다"}, {"id": 1238, "day": "DAY 18", "topic": "일상생활", "kanji": "見かける", "reading": "みかける", "meaning": "보다, 눈에 띄다, 언뜻 보다"}, {"id": 1239, "day": "DAY 18", "topic": "일상생활", "kanji": "済ます", "reading": "すます", "meaning": "끝내다, 마치다"}, {"id": 1240, "day": "DAY 18", "topic": "일상생활", "kanji": "郵便", "reading": "ゆうびん", "meaning": "우편"}, {"id": 1241, "day": "DAY 18", "topic": "일상생활", "kanji": "役立つ", "reading": "やくだつ", "meaning": "도움이 되다, 쓸모가 있다 (관련어: 役に立つ やくにたつ 도움이 되다)"}, {"id": 1242, "day": "DAY 18", "topic": "일상생활", "kanji": "助かる", "reading": "たすかる", "meaning": "도움이 되다, 살아나다"}, {"id": 1243, "day": "DAY 18", "topic": "일상생활", "kanji": "返納", "reading": "へんのう", "meaning": "반납(도로 돌려줌)"}, {"id": 1244, "day": "DAY 18", "topic": "일상생활", "kanji": "留守番電話", "reading": "るすばんでんわ", "meaning": "자동 응답기"}, {"id": 1245, "day": "DAY 18", "topic": "일상생활", "kanji": "放す", "reading": "はなす", "meaning": "놓다"}, {"id": 1246, "day": "DAY 18", "topic": "일상생활", "kanji": "騒がしい", "reading": "さわがしい", "meaning": "시끄럽다, 소란하다"}, {"id": 1247, "day": "DAY 18", "topic": "일상생활", "kanji": "会計", "reading": "かいけい", "meaning": "(대금) 계산"}, {"id": 1248, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "おごる", "meaning": "한턱내다"}, {"id": 1249, "day": "DAY 18", "topic": "일상생활", "kanji": "支払う", "reading": "しはらう", "meaning": "지불하다 (관련어: 支払い しはらい 지불)"}, {"id": 1250, "day": "DAY 18", "topic": "일상생활", "kanji": "稼ぐ", "reading": "かせぐ", "meaning": "벌다"}, {"id": 1251, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "ぶつける", "meaning": "부딪치다"}, {"id": 1252, "day": "DAY 18", "topic": "일상생활", "kanji": "転ぶ", "reading": "ころぶ", "meaning": "구르다, 넘어지다"}, {"id": 1253, "day": "DAY 18", "topic": "일상생활", "kanji": "困る", "reading": "こまる", "meaning": "곤란하다"}, {"id": 1254, "day": "DAY 18", "topic": "일상생활", "kanji": "割れる", "reading": "われる", "meaning": "갈라지다, 깨지다, 나누어지다"}, {"id": 1255, "day": "DAY 18", "topic": "일상생활", "kanji": "苦労", "reading": "くろう", "meaning": "고생"}, {"id": 1256, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "やぶる", "meaning": "(약속 등을) 깨다, 찢다"}, {"id": 1257, "day": "DAY 18", "topic": "일상생활", "kanji": "切れる", "reading": "きれる", "meaning": "다 되다, 떨어지다"}, {"id": 1258, "day": "DAY 18", "topic": "일상생활", "kanji": "手に入る", "reading": "てにはいる", "meaning": "손에 들어오다, 가지다"}, {"id": 1259, "day": "DAY 18", "topic": "일상생활", "kanji": "横になる", "reading": "よこになる", "meaning": "눕다"}, {"id": 1260, "day": "DAY 18", "topic": "일상생활", "kanji": "お茶を入れる", "reading": "おちゃをいれる", "meaning": "차를 끓여 내다"}, {"id": 1261, "day": "DAY 18", "topic": "일상생활", "kanji": "お腹がすく", "reading": "おなかがすく", "meaning": "배가 고프다"}, {"id": 1262, "day": "DAY 18", "topic": "일상생활", "kanji": "気がつく", "reading": "きがつく", "meaning": "깨닫다, 알아차리다"}, {"id": 1263, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "最新", "reading": "さいしん", "meaning": "최신"}, {"id": 1264, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "新ただ", "reading": "あらただ", "meaning": "새롭다"}, {"id": 1265, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中古", "reading": "ちゅうこ", "meaning": "중고"}, {"id": 1266, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "商品", "reading": "しょうひん", "meaning": "상품"}, {"id": 1267, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "短い", "reading": "みじかい", "meaning": "짧다"}, {"id": 1268, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "厚い", "reading": "あつい", "meaning": "두껍다, 두텁다"}, {"id": 1269, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "底", "reading": "そこ", "meaning": "바닥, 속"}, {"id": 1270, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中身", "reading": "なかみ", "meaning": "내용물, 알맹이, 속에 든 것"}, {"id": 1271, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大きさ", "reading": "おおきさ", "meaning": "크기"}, {"id": 1272, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "模様", "reading": "もよう", "meaning": "모양, 무늬"}, {"id": 1273, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "柄", "reading": "がら", "meaning": "무늬"}, {"id": 1274, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "緑", "reading": "みどり", "meaning": "초록, 녹색"}, {"id": 1275, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "銀色", "reading": "ぎんいろ", "meaning": "은색"}, {"id": 1276, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "材料", "reading": "ざいりょう", "meaning": "재료"}, {"id": 1277, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "原料", "reading": "げんりょう", "meaning": "원료"}, {"id": 1278, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "きつい", "meaning": "꼭 끼다, 심하다"}, {"id": 1279, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "ゆるい", "meaning": "헐렁하다, 완만하다"}, {"id": 1280, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "満足", "reading": "まんぞく", "meaning": "만족 (관련어: 満足だ まんぞくだ 만족하다)"}, {"id": 1281, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "実際", "reading": "じっさい", "meaning": "실제"}, {"id": 1282, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "種類", "reading": "しゅるい", "meaning": "종류"}, {"id": 1283, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大量", "reading": "たいりょう", "meaning": "대량"}, {"id": 1284, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "多様だ", "reading": "たようだ", "meaning": "다양하다"}, {"id": 1285, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "上げる", "reading": "あげる", "meaning": "올리다"}, {"id": 1286, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "郵送", "reading": "ゆうそう", "meaning": "우송"}, {"id": 1287, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "配達", "reading": "はいたつ", "meaning": "배달"}, {"id": 1288, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "扱う", "reading": "あつかう", "meaning": "취급하다, 다루다"}, {"id": 1289, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "専用", "reading": "せんよう", "meaning": "전용"}, {"id": 1290, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "あらゆる", "meaning": "온갖, 모든"}, {"id": 1291, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "価格", "reading": "かかく", "meaning": "가격"}, {"id": 1292, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "割引", "reading": "わりびき", "meaning": "할인"}, {"id": 1293, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "決心", "reading": "けっしん", "meaning": "결심"}, {"id": 1294, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "交換", "reading": "こうかん", "meaning": "교환"}, {"id": 1295, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "かかる", "meaning": "(비용·시간 등이) 들다"}, {"id": 1296, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "発売", "reading": "はつばい", "meaning": "발매"}, {"id": 1297, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "販売", "reading": "はんばい", "meaning": "판매"}, {"id": 1298, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "売れる", "reading": "うれる", "meaning": "팔리다"}, {"id": 1299, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "払い戻す", "reading": "はらいもどす", "meaning": "환불하다"}, {"id": 1300, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "気に入る", "reading": "きにいる", "meaning": "마음에 들다"}, {"id": 1301, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "めったにない", "meaning": "좀처럼 없다"}, {"id": 1302, "day": "DAY 20", "topic": "음식·요리", "kanji": "貝", "reading": "かい", "meaning": "조개"}, {"id": 1303, "day": "DAY 20", "topic": "음식·요리", "kanji": "豆", "reading": "まめ", "meaning": "콩"}, {"id": 1304, "day": "DAY 20", "topic": "음식·요리", "kanji": "油", "reading": "あぶら", "meaning": "기름"}, {"id": 1305, "day": "DAY 20", "topic": "음식·요리", "kanji": "米", "reading": "こめ", "meaning": "쌀"}, {"id": 1306, "day": "DAY 20", "topic": "음식·요리", "kanji": "塩", "reading": "しお", "meaning": "소금"}, {"id": 1307, "day": "DAY 20", "topic": "음식·요리", "kanji": "芋", "reading": "いも", "meaning": "고구마, 감자"}, {"id": 1308, "day": "DAY 20", "topic": "음식·요리", "kanji": "粉", "reading": "こな", "meaning": "가루, 분말"}, {"id": 1309, "day": "DAY 20", "topic": "음식·요리", "kanji": "皮", "reading": "かわ", "meaning": "껍질, 가죽"}, {"id": 1310, "day": "DAY 20", "topic": "음식·요리", "kanji": "団子", "reading": "だんご", "meaning": "당고(경단)"}, {"id": 1311, "day": "DAY 20", "topic": "음식·요리", "kanji": "緑茶", "reading": "りょくちゃ", "meaning": "녹차"}, {"id": 1312, "day": "DAY 20", "topic": "음식·요리", "kanji": "各地", "reading": "かくち", "meaning": "각지"}, {"id": 1313, "day": "DAY 20", "topic": "음식·요리", "kanji": "各国", "reading": "かっこく", "meaning": "각국"}, {"id": 1314, "day": "DAY 20", "topic": "음식·요리", "kanji": "嫌う", "reading": "きらう", "meaning": "싫어하다"}, {"id": 1315, "day": "DAY 20", "topic": "음식·요리", "kanji": "朝食", "reading": "ちょうしょく", "meaning": "아침 (식사)"}, {"id": 1316, "day": "DAY 20", "topic": "음식·요리", "kanji": "昼食", "reading": "ちゅうしょく", "meaning": "점심 (식사)"}, {"id": 1317, "day": "DAY 20", "topic": "음식·요리", "kanji": "小食", "reading": "しょうしょく", "meaning": "소식, 적게 먹는 것"}, {"id": 1318, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ずいぶん", "meaning": "대단히, 몹시"}, {"id": 1319, "day": "DAY 20", "topic": "음식·요리", "kanji": "割合", "reading": "わりあい", "meaning": "비율"}, {"id": 1320, "day": "DAY 20", "topic": "음식·요리", "kanji": "容器", "reading": "ようき", "meaning": "용기, 그릇"}, {"id": 1321, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "こぼす", "meaning": "엎지르다, 흘리다"}, {"id": 1322, "day": "DAY 20", "topic": "음식·요리", "kanji": "別々", "reading": "べつべつ", "meaning": "따로따로, 각각 (관련어: 別々だ べつべつだ 따로따로다, 서로 다르다)"}, {"id": 1323, "day": "DAY 20", "topic": "음식·요리", "kanji": "飲み物代", "reading": "のみものだい", "meaning": "음료값"}, {"id": 1324, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷める", "reading": "さめる", "meaning": "식다"}, {"id": 1325, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ぬるい", "meaning": "(액체가) 미지근하다"}, {"id": 1326, "day": "DAY 20", "topic": "음식·요리", "kanji": "残す", "reading": "のこす", "meaning": "남기다"}, {"id": 1327, "day": "DAY 20", "topic": "음식·요리", "kanji": "深刻だ", "reading": "しんこくだ", "meaning": "심각하다"}, {"id": 1328, "day": "DAY 20", "topic": "음식·요리", "kanji": "焼く", "reading": "やく", "meaning": "굽다, 태우다"}, {"id": 1329, "day": "DAY 20", "topic": "음식·요리", "kanji": "焦げる", "reading": "こげる", "meaning": "검게 타다, 그을리다, 눌다"}, {"id": 1330, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "かきまぜる", "meaning": "뒤섞다"}, {"id": 1331, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "しぼる", "meaning": "(쥐어)짜다, 좁히다"}, {"id": 1332, "day": "DAY 20", "topic": "음식·요리", "kanji": "温める/暖める", "reading": "あたためる", "meaning": "데우다"}, {"id": 1333, "day": "DAY 20", "topic": "음식·요리", "kanji": "剥く", "reading": "むく", "meaning": "(껍질을) 까다, 벗기다"}, {"id": 1334, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ゆでる", "meaning": "삶다"}, {"id": 1335, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷凍", "reading": "れいとう", "meaning": "냉동"}, {"id": 1336, "day": "DAY 20", "topic": "음식·요리", "kanji": "固い", "reading": "かたい", "meaning": "딱딱하다"}, {"id": 1337, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "たっぷり", "meaning": "듬뿍, 충분히"}, {"id": 1338, "day": "DAY 20", "topic": "음식·요리", "kanji": "分量", "reading": "ぶんりょう", "meaning": "분량"}, {"id": 1339, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間", "reading": "てま", "meaning": "(일하는 데 드는) 수고, 시간"}, {"id": 1340, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間がかかる", "reading": "てまがかかる", "meaning": "손이 많이 가다"}, {"id": 1341, "day": "DAY 21", "topic": "식당", "kanji": "代表的だ", "reading": "だいひょうてきだ", "meaning": "대표적이다"}, {"id": 1342, "day": "DAY 21", "topic": "식당", "kanji": "正常", "reading": "せいじょう", "meaning": "정상(제대로인 상태) (관련어: 正常だ せいじょうだ 정상이다)"}, {"id": 1343, "day": "DAY 21", "topic": "식당", "kanji": "休日", "reading": "きゅうじつ", "meaning": "휴일"}, {"id": 1344, "day": "DAY 21", "topic": "식당", "kanji": "最終日", "reading": "さいしゅうび", "meaning": "마지막 날"}, {"id": 1345, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "うわさ", "meaning": "소문"}, {"id": 1346, "day": "DAY 21", "topic": "식당", "kanji": "実力", "reading": "じつりょく", "meaning": "실력"}, {"id": 1347, "day": "DAY 21", "topic": "식당", "kanji": "中華", "reading": "ちゅうか", "meaning": "중화"}, {"id": 1348, "day": "DAY 21", "topic": "식당", "kanji": "専門家", "reading": "せんもんか", "meaning": "전문가"}, {"id": 1349, "day": "DAY 21", "topic": "식당", "kanji": "看板", "reading": "かんばん", "meaning": "간판"}, {"id": 1350, "day": "DAY 21", "topic": "식당", "kanji": "慌ただしい", "reading": "あわただしい", "meaning": "분주하다, 바쁘다"}, {"id": 1351, "day": "DAY 21", "topic": "식당", "kanji": "色々だ", "reading": "いろいろだ", "meaning": "여러 가지다 (관련어: 色々 いろいろ 여러 가지)"}, {"id": 1352, "day": "DAY 21", "topic": "식당", "kanji": "全て", "reading": "すべて", "meaning": "모두, 모조리"}, {"id": 1353, "day": "DAY 21", "topic": "식당", "kanji": "主に", "reading": "おもに", "meaning": "주로"}, {"id": 1354, "day": "DAY 21", "topic": "식당", "kanji": "詳しい", "reading": "くわしい", "meaning": "상세하다, 정통하다"}, {"id": 1355, "day": "DAY 21", "topic": "식당", "kanji": "食べ放題", "reading": "たべほうだい", "meaning": "무제한으로 먹을 수 있음"}, {"id": 1356, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "おしまい", "meaning": "끝"}, {"id": 1357, "day": "DAY 21", "topic": "식당", "kanji": "新鮮だ", "reading": "しんせんだ", "meaning": "신선하다 (관련어: 新鮮 しんせん 신선)"}, {"id": 1358, "day": "DAY 21", "topic": "식당", "kanji": "順番", "reading": "じゅんばん", "meaning": "순번, 차례"}, {"id": 1359, "day": "DAY 21", "topic": "식당", "kanji": "多少", "reading": "たしょう", "meaning": "다소"}, {"id": 1360, "day": "DAY 21", "topic": "식당", "kanji": "食器", "reading": "しょっき", "meaning": "식기"}, {"id": 1361, "day": "DAY 21", "topic": "식당", "kanji": "外食", "reading": "がいしょく", "meaning": "외식"}, {"id": 1362, "day": "DAY 21", "topic": "식당", "kanji": "持ち帰る", "reading": "もちかえる", "meaning": "테이크아웃하다, 가지고 돌아가다 (관련어: 持ち帰り もちかえり 테이크아웃, 포장 판매)"}, {"id": 1363, "day": "DAY 21", "topic": "식당", "kanji": "相当", "reading": "そうとう", "meaning": "상당히 (관련어: 相当だ そうとうだ 상당하다)"}, {"id": 1364, "day": "DAY 21", "topic": "식당", "kanji": "鍋料理", "reading": "なべりょうり", "meaning": "냄비 요리"}, {"id": 1365, "day": "DAY 21", "topic": "식당", "kanji": "味わう", "reading": "あじわう", "meaning": "맛보다, 감상하다"}, {"id": 1366, "day": "DAY 21", "topic": "식당", "kanji": "盛んだ", "reading": "さかんだ", "meaning": "활발하다, 번성하다"}, {"id": 1367, "day": "DAY 21", "topic": "식당", "kanji": "商売", "reading": "しょうばい", "meaning": "장사"}, {"id": 1368, "day": "DAY 21", "topic": "식당", "kanji": "相変わらず", "reading": "あいかわらず", "meaning": "변함없이, 여전히"}, {"id": 1369, "day": "DAY 21", "topic": "식당", "kanji": "問い合わせる", "reading": "といあわせる", "meaning": "문의하다 (관련어: 問い合わせ といあわせ 문의)"}, {"id": 1370, "day": "DAY 21", "topic": "식당", "kanji": "提供", "reading": "ていきょう", "meaning": "제공"}, {"id": 1371, "day": "DAY 21", "topic": "식당", "kanji": "駅前", "reading": "えきまえ", "meaning": "역 앞"}, {"id": 1372, "day": "DAY 21", "topic": "식당", "kanji": "売り上げ", "reading": "うりあげ", "meaning": "매상, 매출"}, {"id": 1373, "day": "DAY 21", "topic": "식당", "kanji": "過去", "reading": "かこ", "meaning": "과거"}, {"id": 1374, "day": "DAY 21", "topic": "식당", "kanji": "清潔だ", "reading": "せいけつだ", "meaning": "청결하다 (관련어: 清潔 せいけつ 청결)"}, {"id": 1375, "day": "DAY 21", "topic": "식당", "kanji": "一般化", "reading": "いっぱんか", "meaning": "일반화"}, {"id": 1376, "day": "DAY 21", "topic": "식당", "kanji": "雇う", "reading": "やとう", "meaning": "고용하다"}, {"id": 1377, "day": "DAY 21", "topic": "식당", "kanji": "勧める", "reading": "すすめる", "meaning": "권하다"}, {"id": 1378, "day": "DAY 21", "topic": "식당", "kanji": "拡張", "reading": "かくちょう", "meaning": "확장"}, {"id": 1379, "day": "DAY 21", "topic": "식당", "kanji": "改造", "reading": "かいぞう", "meaning": "개조"}, {"id": 1380, "day": "DAY 22", "topic": "안내·홍보", "kanji": "宣伝", "reading": "せんでん", "meaning": "선전"}, {"id": 1381, "day": "DAY 22", "topic": "안내·홍보", "kanji": "広告", "reading": "こうこく", "meaning": "광고"}, {"id": 1382, "day": "DAY 22", "topic": "안내·홍보", "kanji": "大会", "reading": "たいかい", "meaning": "대회"}, {"id": 1383, "day": "DAY 22", "topic": "안내·홍보", "kanji": "行事", "reading": "ぎょうじ", "meaning": "행사"}, {"id": 1384, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定期的だ", "reading": "ていきてきだ", "meaning": "정기적이다"}, {"id": 1385, "day": "DAY 22", "topic": "안내·홍보", "kanji": "禁止", "reading": "きんし", "meaning": "금지"}, {"id": 1386, "day": "DAY 22", "topic": "안내·홍보", "kanji": "追加", "reading": "ついか", "meaning": "추가"}, {"id": 1387, "day": "DAY 22", "topic": "안내·홍보", "kanji": "位置", "reading": "いち", "meaning": "위치"}, {"id": 1388, "day": "DAY 22", "topic": "안내·홍보", "kanji": "情報", "reading": "じょうほう", "meaning": "정보"}, {"id": 1389, "day": "DAY 22", "topic": "안내·홍보", "kanji": "日時", "reading": "にちじ", "meaning": "일시"}, {"id": 1390, "day": "DAY 22", "topic": "안내·홍보", "kanji": "人数", "reading": "にんずう", "meaning": "인원수"}, {"id": 1391, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定員", "reading": "ていいん", "meaning": "정원, 정해진 인원"}, {"id": 1392, "day": "DAY 22", "topic": "안내·홍보", "kanji": "身分証明書 / 身分証", "reading": "みぶんしょうめいしょ / みぶんしょう", "meaning": "신분증"}, {"id": 1393, "day": "DAY 22", "topic": "안내·홍보", "kanji": "具体的だ", "reading": "ぐたいてきだ", "meaning": "구체적이다"}, {"id": 1394, "day": "DAY 22", "topic": "안내·홍보", "kanji": "詳細", "reading": "しょうさい", "meaning": "자세한 내용, 상세"}, {"id": 1395, "day": "DAY 22", "topic": "안내·홍보", "kanji": "各日", "reading": "かくじつ", "meaning": "각각의 날짜"}, {"id": 1396, "day": "DAY 22", "topic": "안내·홍보", "kanji": "下記", "reading": "かき", "meaning": "하기, 아래의 내용"}, {"id": 1397, "day": "DAY 22", "topic": "안내·홍보", "kanji": "事項", "reading": "じこう", "meaning": "사항"}, {"id": 1398, "day": "DAY 22", "topic": "안내·홍보", "kanji": "除く", "reading": "のぞく", "meaning": "제외하다, 제거하다"}, {"id": 1399, "day": "DAY 22", "topic": "안내·홍보", "kanji": "含む", "reading": "ふくむ", "meaning": "포함하다"}, {"id": 1400, "day": "DAY 22", "topic": "안내·홍보", "kanji": "知らせる", "reading": "しらせる", "meaning": "알리다 (관련어: 知らせ しらせ 통지, 안내, 소식)"}, {"id": 1401, "day": "DAY 22", "topic": "안내·홍보", "kanji": "参加", "reading": "さんか", "meaning": "참가 (관련어: 参加費 さんかひ 참가비)"}, {"id": 1402, "day": "DAY 22", "topic": "안내·홍보", "kanji": "係員", "reading": "かかりいん", "meaning": "담당자"}, {"id": 1403, "day": "DAY 22", "topic": "안내·홍보", "kanji": "受け持ち", "reading": "うけもち", "meaning": "담당, 담당자"}, {"id": 1404, "day": "DAY 22", "topic": "안내·홍보", "kanji": "実施", "reading": "じっし", "meaning": "실시"}, {"id": 1405, "day": "DAY 22", "topic": "안내·홍보", "kanji": "配る", "reading": "くばる", "meaning": "나누어 주다"}, {"id": 1406, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申請", "reading": "しんせい", "meaning": "신청"}, {"id": 1407, "day": "DAY 22", "topic": "안내·홍보", "kanji": "授業料", "reading": "じゅぎょうりょう", "meaning": "수업료"}, {"id": 1408, "day": "DAY 22", "topic": "안내·홍보", "kanji": "終了", "reading": "しゅうりょう", "meaning": "종료"}, {"id": 1409, "day": "DAY 22", "topic": "안내·홍보", "kanji": "材料費", "reading": "ざいりょうひ", "meaning": "재료비"}, {"id": 1410, "day": "DAY 22", "topic": "안내·홍보", "kanji": "持参", "reading": "じさん", "meaning": "지참"}, {"id": 1411, "day": "DAY 22", "topic": "안내·홍보", "kanji": "待ち合わせる", "reading": "まちあわせる", "meaning": "(사전에 시간과 장소를 정해서) 만나다, 만나기로 하다 (관련어: 待ち合わせ まちあわせ 만나기로 함)"}, {"id": 1412, "day": "DAY 22", "topic": "안내·홍보", "kanji": "締め切り", "reading": "しめきり", "meaning": "마감"}, {"id": 1413, "day": "DAY 22", "topic": "안내·홍보", "kanji": "招待状", "reading": "しょうたいじょう", "meaning": "초대장"}, {"id": 1414, "day": "DAY 22", "topic": "안내·홍보", "kanji": "歓迎会", "reading": "かんげいかい", "meaning": "환영회"}, {"id": 1415, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申込書 / 申し込み書", "reading": "もうしこみしょ", "meaning": "신청서"}, {"id": 1416, "day": "DAY 22", "topic": "안내·홍보", "kanji": "記入", "reading": "きにゅう", "meaning": "기입"}, {"id": 1417, "day": "DAY 22", "topic": "안내·홍보", "kanji": "前もって", "reading": "まえもって", "meaning": "사전에, 미리"}, {"id": 1418, "day": "DAY 22", "topic": "안내·홍보", "kanji": "別に", "reading": "べつに", "meaning": "특별히, 별도로"}, {"id": 1419, "day": "DAY 23", "topic": "날씨", "kanji": "暖かい", "reading": "あたたかい", "meaning": "따뜻하다, (분위기가) 온화하다"}, {"id": 1420, "day": "DAY 23", "topic": "날씨", "kanji": "温暖だ", "reading": "おんだんだ", "meaning": "온난하다"}, {"id": 1421, "day": "DAY 23", "topic": "날씨", "kanji": "気温", "reading": "きおん", "meaning": "기온"}, {"id": 1422, "day": "DAY 23", "topic": "날씨", "kanji": "温度", "reading": "おんど", "meaning": "온도"}, {"id": 1423, "day": "DAY 23", "topic": "날씨", "kanji": "低下", "reading": "ていか", "meaning": "저하"}, {"id": 1424, "day": "DAY 23", "topic": "날씨", "kanji": "低い", "reading": "ひくい", "meaning": "낮다"}, {"id": 1425, "day": "DAY 23", "topic": "날씨", "kanji": "最高", "reading": "さいこう", "meaning": "최고"}, {"id": 1426, "day": "DAY 23", "topic": "날씨", "kanji": "平均", "reading": "へいきん", "meaning": "평균"}, {"id": 1427, "day": "DAY 23", "topic": "날씨", "kanji": "平均的だ", "reading": "へいきんてきだ", "meaning": "평균적이다"}, {"id": 1428, "day": "DAY 23", "topic": "날씨", "kanji": "四季", "reading": "しき", "meaning": "사계절, 사계"}, {"id": 1429, "day": "DAY 23", "topic": "날씨", "kanji": "普通", "reading": "ふつう", "meaning": "보통, 대개"}, {"id": 1430, "day": "DAY 23", "topic": "날씨", "kanji": "波", "reading": "なみ", "meaning": "파도"}, {"id": 1431, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ますます", "meaning": "점점"}, {"id": 1432, "day": "DAY 23", "topic": "날씨", "kanji": "突然", "reading": "とつぜん", "meaning": "돌연, 갑자기"}, {"id": 1433, "day": "DAY 23", "topic": "날씨", "kanji": "急だ", "reading": "きゅうだ", "meaning": "갑작스럽다, 위급하다 (관련어: 急に きゅうに 갑자기, 급히)"}, {"id": 1434, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ちょっと", "meaning": "조금"}, {"id": 1435, "day": "DAY 23", "topic": "날씨", "kanji": "次第に", "reading": "しだいに", "meaning": "점점, 차츰"}, {"id": 1436, "day": "DAY 23", "topic": "날씨", "kanji": "前後", "reading": "ぜんご", "meaning": "전후, 앞뒤"}, {"id": 1437, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "そろそろ", "meaning": "슬슬, 이제"}, {"id": 1438, "day": "DAY 23", "topic": "날씨", "kanji": "長時間", "reading": "ちょうじかん", "meaning": "장시간"}, {"id": 1439, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "たぶん", "meaning": "아마"}, {"id": 1440, "day": "DAY 23", "topic": "날씨", "kanji": "眩しい", "reading": "まぶしい", "meaning": "눈부시다"}, {"id": 1441, "day": "DAY 23", "topic": "날씨", "kanji": "輝く", "reading": "かがやく", "meaning": "눈부시게 빛나다, 반짝이다"}, {"id": 1442, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ぴかぴか", "meaning": "반짝반짝 (관련어: ぴかぴかだ 반짝반짝하다)"}, {"id": 1443, "day": "DAY 23", "topic": "날씨", "kanji": "影響", "reading": "えいきょう", "meaning": "영향"}, {"id": 1444, "day": "DAY 23", "topic": "날씨", "kanji": "体調", "reading": "たいちょう", "meaning": "몸 상태"}, {"id": 1445, "day": "DAY 23", "topic": "날씨", "kanji": "爽やかだ", "reading": "さわやかだ", "meaning": "상쾌하다"}, {"id": 1446, "day": "DAY 23", "topic": "날씨", "kanji": "日当たり", "reading": "ひあたり", "meaning": "볕이 듦, 양지"}, {"id": 1447, "day": "DAY 23", "topic": "날씨", "kanji": "溶ける", "reading": "とける", "meaning": "녹다"}, {"id": 1448, "day": "DAY 23", "topic": "날씨", "kanji": "多量", "reading": "たりょう", "meaning": "다량"}, {"id": 1449, "day": "DAY 23", "topic": "날씨", "kanji": "観察", "reading": "かんさつ", "meaning": "관찰"}, {"id": 1450, "day": "DAY 23", "topic": "날씨", "kanji": "観測", "reading": "かんそく", "meaning": "관측"}, {"id": 1451, "day": "DAY 23", "topic": "날씨", "kanji": "予測", "reading": "よそく", "meaning": "예측"}, {"id": 1452, "day": "DAY 23", "topic": "날씨", "kanji": "乾燥", "reading": "かんそう", "meaning": "건조"}, {"id": 1453, "day": "DAY 23", "topic": "날씨", "kanji": "接近", "reading": "せっきん", "meaning": "접근"}, {"id": 1454, "day": "DAY 23", "topic": "날씨", "kanji": "湿気", "reading": "しっけ", "meaning": "습기"}, {"id": 1455, "day": "DAY 23", "topic": "날씨", "kanji": "真っ白だ", "reading": "まっしろだ", "meaning": "새하얗다 (관련어: 真っ白 まっしろ 새하얌)"}, {"id": 1456, "day": "DAY 23", "topic": "날씨", "kanji": "霧", "reading": "きり", "meaning": "안개"}, {"id": 1457, "day": "DAY 23", "topic": "날씨", "kanji": "現象", "reading": "げんしょう", "meaning": "현상"}];
+      const WORD_MAP = new Map(WORDS.map(w => [w.id, w]));
+
+      const CHAPTERS = [
+        { key: 'ALL', label: '전체 (312단어)' },
+        { key: 'DAY 16', label: 'DAY 16 · 시기·숫자 관련 (39)' },
+        { key: 'DAY 17', label: 'DAY 17 · 인간관계 (39)' },
+        { key: 'DAY 18', label: 'DAY 18 · 일상생활 (39)' },
+        { key: 'DAY 19', label: 'DAY 19 · 제품·쇼핑 (39)' },
+        { key: 'DAY 20', label: 'DAY 20 · 음식·요리 (39)' },
+        { key: 'DAY 21', label: 'DAY 21 · 식당 (39)' },
+        { key: 'DAY 22', label: 'DAY 22 · 안내·홍보 (39)' },
+        { key: 'DAY 23', label: 'DAY 23 · 날씨 (39)' }
+      ];
+
+      const STORAGE_KEY = 'hackers_jlpt_n5n3_mobile_v2';
+      const IDB_NAME = 'hackers_jlpt_mobile_db';
+      const IDB_STORE = 'app_state';
+      const IDB_KEY = 'saved_v2';
+
+      const VALID_CHAPTER_KEYS = new Set([
+        'ALL', 'DAY 16', 'DAY 17', 'DAY 18', 'DAY 19',
+        'DAY 20', 'DAY 21', 'DAY 22', 'DAY 23', 'FAV'
+      ]);
+      const VALID_INTERVALS = new Set([0.7, 1]);
+      const VALID_REPEAT_COUNTS = new Set([1, 2, 3]);
+
+      const state = {
+        activeTab: 'study',
+        chapter: 'ALL',
+        chapterPos: {},
+        chapterOrder: {},
+        favorites: [],
+        hideMeaning: false,
+        hideFurigana: false,
+        shuffled: false,
+        intervalSec: 1,
+        repeatMode: 'single',
+        allRepeatCount: 2,
+        allEndAction: 'loop',
+        searchQuery: '',
+        isPlaying: false
+      };
+
+      let currentDeck = [];
+      let currentIndex = 0;
+      let playSessionId = 0;
+      let repeatTimer = null;
+      let speakDelayTimer = null;
+      let watchdogTimer = null;
+      let activeUtterance = null;
+      let singleWordRepeatCount = 0;
+      let audioCtx = null;
+      let wakeLockSentinel = null;
+      let userInteracted = false;
+      let toastTimer = null;
+      let cachedJaVoice = null;
+
+      const els = {
+        soundTestBtn: document.getElementById('soundTestBtn'),
+        tabStudy: document.getElementById('tabStudy'),
+        tabList: document.getElementById('tabList'),
+        chapterSelect: document.getElementById('chapterSelect'),
+        toggleMeaning: document.getElementById('toggleMeaning'),
+        toggleFurigana: document.getElementById('toggleFurigana'),
+        toggleShuffle: document.getElementById('toggleShuffle'),
+        studyView: document.getElementById('studyView'),
+        listView: document.getElementById('listView'),
+        prevZone: document.getElementById('prevZone'),
+        nextZone: document.getElementById('nextZone'),
+        progressPill: document.getElementById('progressPill'),
+        resetPosBtn: document.getElementById('resetPosBtn'),
+        wordMeta: document.getElementById('wordMeta'),
+        favBtn: document.getElementById('favBtn'),
+        wordReading: document.getElementById('wordReading'),
+        wordMain: document.getElementById('wordMain'),
+        wordMeaning: document.getElementById('wordMeaning'),
+        playBtn: document.getElementById('playBtn'),
+        statusDot: document.getElementById('statusDot'),
+        statusText: document.getElementById('statusText'),
+        intervalGroup: document.getElementById('intervalGroup'),
+        modeGroup: document.getElementById('modeGroup'),
+        allOptionsBox: document.getElementById('allOptionsBox'),
+        allRepeatGroup: document.getElementById('allRepeatGroup'),
+        allEndGroup: document.getElementById('allEndGroup'),
+        searchInput: document.getElementById('searchInput'),
+        listCountBadge: document.getElementById('listCountBadge'),
+        wordList: document.getElementById('wordList'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('show');
+        }, 2100);
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      /* ---------------- Persistence (localStorage + IndexedDB) ---------------- */
+      function serializeState() {
+        return {
+          chapter: state.chapter,
+          chapterPos: state.chapterPos,
+          chapterOrder: state.chapterOrder,
+          favorites: state.favorites,
+          hideMeaning: state.hideMeaning,
+          hideFurigana: state.hideFurigana,
+          shuffled: state.shuffled,
+          intervalSec: state.intervalSec,
+          repeatMode: state.repeatMode,
+          allRepeatCount: state.allRepeatCount,
+          allEndAction: state.allEndAction,
+          savedAt: Date.now()
+        };
+      }
+
+      function sanitizeSavedState(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const clean = {};
+        clean.chapter = VALID_CHAPTER_KEYS.has(raw.chapter) ? raw.chapter : 'ALL';
+
+        clean.favorites = Array.isArray(raw.favorites)
+          ? Array.from(new Set(raw.favorites.map(Number).filter(id => WORD_MAP.has(id))))
+          : [];
+
+        clean.chapterPos = {};
+        if (raw.chapterPos && typeof raw.chapterPos === 'object') {
+          for (const k of Object.keys(raw.chapterPos)) {
+            const id = Number(raw.chapterPos[k]);
+            if (VALID_CHAPTER_KEYS.has(k) && WORD_MAP.has(id)) {
+              clean.chapterPos[k] = id;
+            }
+          }
+        }
+
+        clean.chapterOrder = {};
+        if (raw.chapterOrder && typeof raw.chapterOrder === 'object') {
+          for (const k of Object.keys(raw.chapterOrder)) {
+            if (VALID_CHAPTER_KEYS.has(k) && Array.isArray(raw.chapterOrder[k])) {
+              const validIds = raw.chapterOrder[k].map(Number).filter(id => WORD_MAP.has(id));
+              if (validIds.length > 0) {
+                clean.chapterOrder[k] = Array.from(new Set(validIds));
+              }
+            }
+          }
+        }
+
+        clean.hideMeaning = Boolean(raw.hideMeaning);
+        clean.hideFurigana = Boolean(raw.hideFurigana);
+        clean.shuffled = Boolean(raw.shuffled);
+
+        const iv = Number(raw.intervalSec);
+        clean.intervalSec = VALID_INTERVALS.has(iv) ? iv : 1;
+
+        clean.repeatMode = raw.repeatMode === 'all' ? 'all' : 'single';
+
+        const rc = Number(raw.allRepeatCount);
+        clean.allRepeatCount = VALID_REPEAT_COUNTS.has(rc) ? rc : 2;
+
+        clean.allEndAction = raw.allEndAction === 'stop' ? 'stop' : 'loop';
+        clean.savedAt = Number(raw.savedAt) || 0;
+        return clean;
+      }
+
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('No IndexedDB'));
+            return;
+          }
+          try {
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      function saveToIDB(payload) {
+        openIDB().then(db => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(payload, IDB_KEY);
+          } catch (_) {}
+        }).catch(() => {});
+      }
+
+      function loadFromIDB() {
+        return openIDB().then(db => new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        })).catch(() => null);
+      }
+
+      function saveState() {
+        if (currentDeck.length > 0 && currentDeck[currentIndex]) {
+          state.chapterPos[state.chapter] = currentDeck[currentIndex].id;
+        }
+        const payload = serializeState();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {}
+        saveToIDB(payload);
+      }
+
+      function applySavedState(clean) {
+        if (!clean) return;
+        state.chapter = clean.chapter;
+        state.chapterPos = clean.chapterPos;
+        state.chapterOrder = clean.chapterOrder;
+        state.favorites = clean.favorites;
+        state.hideMeaning = clean.hideMeaning;
+        state.hideFurigana = clean.hideFurigana;
+        state.shuffled = clean.shuffled;
+        state.intervalSec = clean.intervalSec;
+        state.repeatMode = clean.repeatMode;
+        state.allRepeatCount = clean.allRepeatCount;
+        state.allEndAction = clean.allEndAction;
+        if (state.chapter === 'FAV' && state.favorites.length === 0) {
+          state.chapter = 'ALL';
+        }
+      }
+
+      function loadSyncState() {
+        try {
+          const str = localStorage.getItem(STORAGE_KEY);
+          if (str) {
+            const clean = sanitizeSavedState(JSON.parse(str));
+            if (clean) {
+              applySavedState(clean);
+              return clean.savedAt;
+            }
+          }
+        } catch (_) {}
+        return 0;
+      }
+
+      /* ---------------- Deck Logic ---------------- */
+      function getBaseWordsForChapter(chapterKey) {
+        if (chapterKey === 'ALL') return WORDS.slice();
+        if (chapterKey === 'FAV') {
+          const favSet = new Set(state.favorites);
+          return WORDS.filter(w => favSet.has(w.id));
+        }
+        return WORDS.filter(w => w.day === chapterKey);
+      }
+
+      function buildDeck(keepWordId) {
+        const base = getBaseWordsForChapter(state.chapter);
+        if (state.shuffled && base.length > 1) {
+          const baseIds = new Set(base.map(w => w.id));
+          const savedOrder = state.chapterOrder[state.chapter];
+          let ordered = [];
+          if (Array.isArray(savedOrder)) {
+            const seen = new Set();
+            for (const id of savedOrder) {
+              if (baseIds.has(id) && !seen.has(id)) {
+                ordered.push(WORD_MAP.get(id));
+                seen.add(id);
+              }
+            }
+            const missing = base.filter(w => !seen.has(w.id));
+            if (missing.length > 0) {
+              ordered = ordered.concat(shuffleArray(missing));
+            }
+          }
+          if (ordered.length !== base.length) {
+            ordered = shuffleArray(base);
+          }
+          state.chapterOrder[state.chapter] = ordered.map(w => w.id);
+          currentDeck = ordered;
+        } else {
+          currentDeck = base;
+        }
+
+        const targetId = keepWordId != null ? keepWordId : state.chapterPos[state.chapter];
+        if (targetId != null) {
+          const idx = currentDeck.findIndex(w => w.id === targetId);
+          currentIndex = idx >= 0 ? idx : 0;
+        } else {
+          currentIndex = 0;
+        }
+      }
+
+      /* ---------------- Audio & Speech (Mobile Web Speech API) ---------------- */
+      function unlockAudioSync() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) {
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+          }
+        } catch (_) {}
+      }
+
+      function playTestBeep() {
+        try {
+          unlockAudioSync();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(660, now);
+          osc.frequency.setValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } catch (_) {}
+      }
+
+      function pickJapaneseVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return cachedJaVoice;
+        const jaVoices = voices.filter(v => (v.lang || '').toLowerCase().startsWith('ja'));
+        if (!jaVoices.length) return null;
+
+        const scoreVoice = (v) => {
+          const name = (v.name || '').toLowerCase();
+          if (/premium|enhanced|natural|neural|online/.test(name)) return 4;
+          if (/siri|nanami|keita/.test(name)) return 3;
+          if (/google|kyoko|otoya|haruka/.test(name)) return 2;
+          return 1;
+        };
+
+        const sorted = jaVoices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a));
+        cachedJaVoice = sorted[0];
+        return cachedJaVoice;
+      }
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.onvoiceschanged = () => {
+            pickJapaneseVoice();
+          };
+          pickJapaneseVoice();
+        } catch (_) {}
+      }
+
+      async function requestWakeLock() {
+        try {
+          if ('wakeLock' in navigator && !wakeLockSentinel) {
+            wakeLockSentinel = await navigator.wakeLock.request('screen');
+            wakeLockSentinel.addEventListener('release', () => {
+              wakeLockSentinel = null;
+            });
+          }
+        } catch (_) {}
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (wakeLockSentinel) {
+            wakeLockSentinel.release();
+            wakeLockSentinel = null;
+          }
+        } catch (_) {}
+      }
+
+      function clearAllTimers() {
+        if (repeatTimer) {
+          clearTimeout(repeatTimer);
+          repeatTimer = null;
+        }
+        if (speakDelayTimer) {
+          clearTimeout(speakDelayTimer);
+          speakDelayTimer = null;
+        }
+        if (watchdogTimer) {
+          clearTimeout(watchdogTimer);
+          watchdogTimer = null;
+        }
+      }
+
+      function cancelSpeechSafe() {
+        clearAllTimers();
+        activeUtterance = null;
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+          } catch (_) {}
+        }
+      }
+
+      function speakReading(text, sessionId, onDone) {
+        if (!('speechSynthesis' in window)) {
+          setStatus(false, '이 브라우저는 음성 합성을 지원하지 않습니다');
+          return;
+        }
+
+        cancelSpeechSafe();
+
+        const cleanText = String(text || '').replace(/\s*\/\s*/g, '、');
+
+        speakDelayTimer = setTimeout(() => {
+          if (sessionId !== playSessionId) return;
+
+          try {
+            const utter = new SpeechSynthesisUtterance(cleanText);
+            utter.lang = 'ja-JP';
+            utter.rate = 0.96;
+            utter.pitch = 1.0;
+            utter.volume = 1.0;
+
+            const voice = pickJapaneseVoice();
+            if (voice) utter.voice = voice;
+
+            let finished = false;
+            const finishOnce = () => {
+              if (finished) return;
+              finished = true;
+              if (watchdogTimer) {
+                clearTimeout(watchdogTimer);
+                watchdogTimer = null;
+              }
+              activeUtterance = null;
+              if (sessionId !== playSessionId) return;
+              if (typeof onDone === 'function') onDone();
+            };
+
+            utter.onend = finishOnce;
+            utter.onerror = finishOnce;
+
+            activeUtterance = utter;
+
+            // Watchdog in case mobile browser misses onend event
+            const estMs = Math.max(2600, Math.min(7500, cleanText.length * 420 + 1800));
+            watchdogTimer = setTimeout(finishOnce, estMs);
+
+            window.speechSynthesis.speak(utter);
+          } catch (_) {
+            if (sessionId === playSessionId && typeof onDone === 'function') {
+              onDone();
+            }
+          }
+        }, 60);
+      }
+
+      function setStatus(isLive, text) {
+        els.statusDot.classList.toggle('live', Boolean(isLive));
+        els.statusText.textContent = text;
+      }
+
+      function runPlayCycle(sessionId) {
+        if (!state.isPlaying || sessionId !== playSessionId) return;
+        const word = currentDeck[currentIndex];
+        if (!word) {
+          stopPlayback();
+          return;
+        }
+
+        const modeLabel = state.repeatMode === 'single'
+          ? '한 단어 무한 반복'
+          : `전체 반복 (${singleWordRepeatCount + 1}/${state.allRepeatCount}회)`;
+        setStatus(true, `${modeLabel} · 간격 ${state.intervalSec}초`);
+
+        speakReading(word.reading, sessionId, () => {
+          if (!state.isPlaying || sessionId !== playSessionId) return;
+
+          repeatTimer = setTimeout(() => {
+            if (!state.isPlaying || sessionId !== playSessionId) return;
+
+            if (state.repeatMode === 'single') {
+              runPlayCycle(sessionId);
+            } else {
+              singleWordRepeatCount += 1;
+              if (singleWordRepeatCount < state.allRepeatCount) {
+                runPlayCycle(sessionId);
+              } else {
+                singleWordRepeatCount = 0;
+                const isLast = currentIndex >= currentDeck.length - 1;
+                if (isLast && state.allEndAction === 'stop') {
+                  stopPlayback('1회독 완료');
+                  showToast('선택한 챕터 1회독을 완료했습니다');
+                  return;
+                }
+                currentIndex = isLast ? 0 : currentIndex + 1;
+                saveState();
+                renderCard();
+                runPlayCycle(sessionId);
+              }
+            }
+          }, state.intervalSec * 1000);
+        });
+      }
+
+      function startPlayback() {
+        if (currentDeck.length === 0) {
+          showToast('학습할 단어가 없습니다');
+          return;
+        }
+        unlockAudioSync();
+        state.isPlaying = true;
+        playSessionId += 1;
+        singleWordRepeatCount = 0;
+        renderPlayButton();
+        requestWakeLock();
+        runPlayCycle(playSessionId);
+      }
+
+      function stopPlayback(customMsg) {
+        state.isPlaying = false;
+        playSessionId += 1;
+        singleWordRepeatCount = 0;
+        cancelSpeechSafe();
+        releaseWakeLock();
+        renderPlayButton();
+        setStatus(false, customMsg || '대기 중 · 좌/우 터치로 이동');
+      }
+
+      function speakOnce(word) {
+        if (!word) return;
+        unlockAudioSync();
+        const wasPlaying = state.isPlaying;
+        if (wasPlaying) stopPlayback();
+        playSessionId += 1;
+        const sid = playSessionId;
+        speakReading(word.reading, sid, () => {});
+      }
+
+      function stepWord(delta) {
+        if (currentDeck.length === 0) return;
+        userInteracted = true;
+        currentIndex = (currentIndex + delta + currentDeck.length) % currentDeck.length;
+        singleWordRepeatCount = 0;
+        saveState();
+        renderCard();
+
+        if (state.isPlaying) {
+          playSessionId += 1;
+          runPlayCycle(playSessionId);
+        }
+      }
+
+      /* ---------------- Render Functions ---------------- */
+      function renderChapterDropdown() {
+        const favCount = state.favorites.length;
+        const frag = document.createDocumentFragment();
+
+        for (const ch of CHAPTERS) {
+          const opt = document.createElement('option');
+          opt.value = ch.key;
+          opt.textContent = ch.label;
+          frag.appendChild(opt);
+        }
+
+        const favOpt = document.createElement('option');
+        favOpt.value = 'FAV';
+        favOpt.textContent = `★ 즐겨찾기 (${favCount})`;
+        frag.appendChild(favOpt);
+
+        els.chapterSelect.innerHTML = '';
+        els.chapterSelect.appendChild(frag);
+        els.chapterSelect.value = state.chapter;
+      }
+
+      function renderToggles() {
+        els.toggleMeaning.classList.toggle('active', state.hideMeaning);
+        els.toggleMeaning.textContent = state.hideMeaning ? '뜻 가림 ON' : '뜻 가리기';
+
+        els.toggleFurigana.classList.toggle('active', state.hideFurigana);
+        els.toggleFurigana.textContent = state.hideFurigana ? '후리가나 숨김 ON' : '후리가나 숨김';
+
+        els.toggleShuffle.classList.toggle('active', state.shuffled);
+        els.toggleShuffle.textContent = state.shuffled ? '랜덤 섞기 ON' : '랜덤 섞기';
+      }
+
+      function renderControls() {
+        els.intervalGroup.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.interval) === state.intervalSec);
+        });
+        els.modeGroup.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === state.repeatMode);
+        });
+        els.allOptionsBox.classList.toggle('visible', state.repeatMode === 'all');
+        els.allRepeatGroup.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.repeat) === state.allRepeatCount);
+        });
+        els.allEndGroup.querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.end === state.allEndAction);
+        });
+      }
+
+      function renderPlayButton() {
+        els.playBtn.classList.toggle('playing', state.isPlaying);
+        els.playBtn.textContent = state.isPlaying ? '■ 학습 종료' : '▶ 학습 시작';
+      }
+
+      function renderCard() {
+        if (currentDeck.length === 0) {
+          els.progressPill.textContent = '0 / 0';
+          els.wordMeta.textContent = state.chapter === 'FAV' ? '즐겨찾기 없음' : '-';
+          els.wordReading.textContent = '';
+          els.wordMain.textContent = state.chapter === 'FAV' ? '즐겨찾기한 단어가 없습니다' : '단어 없음';
+          els.wordMain.style.fontSize = '20px';
+          els.wordMeaning.textContent = '카드 우측 상단 ★ 버튼으로 단어를 추가해 보세요.';
+          els.favBtn.classList.remove('active');
+          return;
+        }
+
+        els.wordMain.style.fontSize = '';
+        const word = currentDeck[currentIndex];
+        const hasKanji = word.kanji && word.kanji !== '-';
+        const isFav = state.favorites.includes(word.id);
+
+        els.progressPill.textContent = `${currentIndex + 1} / ${currentDeck.length}`;
+        els.wordMeta.textContent = `${word.day} · #${word.id}`;
+        els.favBtn.classList.toggle('active', isFav);
+
+        if (hasKanji) {
+          els.wordMain.textContent = word.kanji;
+          els.wordReading.textContent = word.reading;
+          els.wordReading.classList.toggle('hidden-text', state.hideFurigana);
+        } else {
+          els.wordMain.textContent = word.reading;
+          els.wordReading.textContent = '';
+          els.wordReading.classList.remove('hidden-text');
+        }
+
+        els.wordMeaning.textContent = word.meaning;
+        els.wordMeaning.classList.toggle('hidden-text', state.hideMeaning);
+      }
+
+      function renderList() {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        const filtered = q
+          ? currentDeck.filter(w =>
+              String(w.id).includes(q) ||
+              (w.kanji && w.kanji.toLowerCase().includes(q)) ||
+              w.reading.toLowerCase().includes(q) ||
+              w.meaning.toLowerCase().includes(q)
+            )
+          : currentDeck;
+
+        els.listCountBadge.textContent = `${filtered.length}단어`;
+
+        if (filtered.length === 0) {
+          els.wordList.innerHTML = `<div class="empty-box">${
+            state.chapter === 'FAV' && !q
+              ? '즐겨찾기한 단어가 없습니다.<br>단어의 ★ 버튼을 눌러 추가해 보세요.'
+              : '검색 결과가 없습니다.'
+          }</div>`;
+          return;
+        }
+
+        const currentWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+        const favSet = new Set(state.favorites);
+        const frag = document.createDocumentFragment();
+
+        for (const w of filtered) {
+          const hasKanji = w.kanji && w.kanji !== '-';
+          const row = document.createElement('div');
+          row.className = 'list-item' + (w.id === currentWordId ? ' current' : '');
+          row.dataset.id = String(w.id);
+
+          const mainDiv = document.createElement('div');
+          mainDiv.className = 'list-item-main';
+
+          const headDiv = document.createElement('div');
+          headDiv.className = 'list-item-head';
+
+          const numSpan = document.createElement('span');
+          numSpan.className = 'list-num';
+          numSpan.textContent = `#${w.id}`;
+          headDiv.appendChild(numSpan);
+
+          const kanjiSpan = document.createElement('span');
+          kanjiSpan.className = 'list-kanji';
+          kanjiSpan.textContent = hasKanji ? w.kanji : w.reading;
+          headDiv.appendChild(kanjiSpan);
+
+          if (hasKanji) {
+            const readSpan = document.createElement('span');
+            readSpan.className = 'list-reading' + (state.hideFurigana ? ' list-hidden' : '');
+            readSpan.textContent = w.reading;
+            headDiv.appendChild(readSpan);
+          }
+
+          const meanDiv = document.createElement('div');
+          meanDiv.className = 'list-meaning' + (state.hideMeaning ? ' list-hidden' : '');
+          meanDiv.textContent = w.meaning;
+
+          mainDiv.appendChild(headDiv);
+          mainDiv.appendChild(meanDiv);
+
+          const actionsDiv = document.createElement('div');
+          actionsDiv.className = 'list-actions';
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.className = 'mini-btn' + (favSet.has(w.id) ? ' fav-on' : '');
+          favBtn.dataset.action = 'fav';
+          favBtn.dataset.id = String(w.id);
+          favBtn.setAttribute('aria-label', '즐겨찾기');
+          favBtn.textContent = '★';
+
+          const spkBtn = document.createElement('button');
+          spkBtn.type = 'button';
+          spkBtn.className = 'mini-btn';
+          spkBtn.dataset.action = 'speak';
+          spkBtn.dataset.id = String(w.id);
+          spkBtn.setAttribute('aria-label', '발음 듣기');
+          spkBtn.textContent = '🔊';
+
+          actionsDiv.appendChild(favBtn);
+          actionsDiv.appendChild(spkBtn);
+
+          row.appendChild(mainDiv);
+          row.appendChild(actionsDiv);
+          frag.appendChild(row);
+        }
+
+        els.wordList.innerHTML = '';
+        els.wordList.appendChild(frag);
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        const isStudy = tab === 'study';
+        els.tabStudy.classList.toggle('active', isStudy);
+        els.tabStudy.setAttribute('aria-selected', String(isStudy));
+        els.tabList.classList.toggle('active', !isStudy);
+        els.tabList.setAttribute('aria-selected', String(!isStudy));
+        els.studyView.classList.toggle('active', isStudy);
+        els.listView.classList.toggle('active', !isStudy);
+        if (!isStudy) {
+          renderList();
+        } else {
+          renderCard();
+        }
+      }
+
+      function renderAll() {
+        renderChapterDropdown();
+        renderToggles();
+        renderControls();
+        renderPlayButton();
+        renderCard();
+        if (state.activeTab === 'list') renderList();
+      }
+
+      function toggleFavoriteById(wordId) {
+        userInteracted = true;
+        const idx = state.favorites.indexOf(wordId);
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+        } else {
+          state.favorites.push(wordId);
+        }
+        if (state.chapter === 'FAV') {
+          const keepId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+          buildDeck(keepId);
+          if (currentDeck.length === 0 && state.isPlaying) stopPlayback();
+        }
+        saveState();
+        renderChapterDropdown();
+        renderCard();
+        if (state.activeTab === 'list') renderList();
+      }
+
+      /* ---------------- Event Listeners ---------------- */
+      els.soundTestBtn.addEventListener('click', () => {
+        userInteracted = true;
+        playTestBeep();
+        const word = currentDeck[currentIndex] || WORDS[0];
+        if (word) {
+          showToast(`소리 테스트: ${word.reading}`);
+          const wasPlaying = state.isPlaying;
+          if (wasPlaying) stopPlayback();
+          playSessionId += 1;
+          const sid = playSessionId;
+          setTimeout(() => {
+            speakReading(word.reading, sid, () => {});
+          }, 180);
+        }
+      });
+
+      els.tabStudy.addEventListener('click', () => switchTab('study'));
+      els.tabList.addEventListener('click', () => switchTab('list'));
+
+      els.chapterSelect.addEventListener('change', (e) => {
+        userInteracted = true;
+        const nextChapter = e.target.value;
+        if (currentDeck[currentIndex]) {
+          state.chapterPos[state.chapter] = currentDeck[currentIndex].id;
+        }
+        state.chapter = VALID_CHAPTER_KEYS.has(nextChapter) ? nextChapter : 'ALL';
+        const wasPlaying = state.isPlaying;
+        if (wasPlaying) stopPlayback();
+        buildDeck();
+        saveState();
+        renderAll();
+      });
+
+      els.toggleMeaning.addEventListener('click', () => {
+        userInteracted = true;
+        state.hideMeaning = !state.hideMeaning;
+        saveState();
+        renderToggles();
+        renderCard();
+        if (state.activeTab === 'list') renderList();
+      });
+
+      els.toggleFurigana.addEventListener('click', () => {
+        userInteracted = true;
+        state.hideFurigana = !state.hideFurigana;
+        saveState();
+        renderToggles();
+        renderCard();
+        if (state.activeTab === 'list') renderList();
+      });
+
+      els.toggleShuffle.addEventListener('click', () => {
+        userInteracted = true;
+        state.shuffled = !state.shuffled;
+        const currentId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+        if (state.shuffled) {
+          delete state.chapterOrder[state.chapter];
+        }
+        buildDeck(currentId);
+        if (state.shuffled) {
+          currentIndex = 0;
+        }
+        saveState();
+        renderAll();
+        showToast(state.shuffled ? '단어 순서를 랜덤으로 섞었습니다' : '원래 순서로 돌아왔습니다');
+      });
+
+      els.prevZone.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepWord(-1);
+      });
+
+      els.nextZone.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepWord(1);
+      });
+
+      els.resetPosBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userInteracted = true;
+        if (currentDeck.length === 0) return;
+        currentIndex = 0;
+        singleWordRepeatCount = 0;
+        saveState();
+        renderCard();
+        showToast('처음 단어(1번)로 이동했습니다');
+        if (state.isPlaying) {
+          playSessionId += 1;
+          runPlayCycle(playSessionId);
+        }
+      });
+
+      els.favBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const word = currentDeck[currentIndex];
+        if (word) toggleFavoriteById(word.id);
+      });
+
+      els.playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        userInteracted = true;
+        if (state.isPlaying) {
+          stopPlayback();
+        } else {
+          startPlayback();
+        }
+      });
+
+      els.intervalGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        userInteracted = true;
+        const val = Number(btn.dataset.interval);
+        if (VALID_INTERVALS.has(val)) {
+          state.intervalSec = val;
+          saveState();
+          renderControls();
+          if (state.isPlaying) {
+            setStatus(true, `${state.repeatMode === 'single' ? '한 단어 무한 반복' : '전체 반복'} · 간격 ${state.intervalSec}초`);
+          }
+        }
+      });
+
+      els.modeGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        userInteracted = true;
+        const mode = btn.dataset.mode === 'all' ? 'all' : 'single';
+        if (state.repeatMode !== mode) {
+          state.repeatMode = mode;
+          singleWordRepeatCount = 0;
+          saveState();
+          renderControls();
+          if (state.isPlaying) {
+            playSessionId += 1;
+            runPlayCycle(playSessionId);
+          }
+        }
+      });
+
+      els.allRepeatGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        userInteracted = true;
+        const val = Number(btn.dataset.repeat);
+        if (VALID_REPEAT_COUNTS.has(val)) {
+          state.allRepeatCount = val;
+          singleWordRepeatCount = 0;
+          saveState();
+          renderControls();
+        }
+      });
+
+      els.allEndGroup.addEventListener('click', (e) => {
+        const btn = e.target.closest('.seg-btn');
+        if (!btn) return;
+        userInteracted = true;
+        state.allEndAction = btn.dataset.end === 'stop' ? 'stop' : 'loop';
+        saveState();
+        renderControls();
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderList();
+      });
+
+      els.wordList.addEventListener('click', (e) => {
+        const actionBtn = e.target.closest('button[data-action]');
+        if (actionBtn) {
+          e.stopPropagation();
+          const id = Number(actionBtn.dataset.id);
+          const word = WORD_MAP.get(id);
+          if (!word) return;
+          if (actionBtn.dataset.action === 'speak') {
+            speakOnce(word);
+          } else if (actionBtn.dataset.action === 'fav') {
+            toggleFavoriteById(id);
+          }
+          return;
+        }
+
+        const row = e.target.closest('.list-item');
+        if (!row) return;
+        userInteracted = true;
+        const id = Number(row.dataset.id);
+        const idx = currentDeck.findIndex(w => w.id === id);
+        if (idx >= 0) {
+          currentIndex = idx;
+          singleWordRepeatCount = 0;
+          saveState();
+          switchTab('study');
+          startPlayback();
+        }
+      });
+
+      // Save reliably on hide/unload and re-acquire Wake Lock when returning
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          saveState();
+        } else if (state.isPlaying) {
+          requestWakeLock();
+        }
+      });
+
+      window.addEventListener('pagehide', saveState);
+      window.addEventListener('beforeunload', saveState);
+
+      // Keyboard navigation support (PC convenience)
+      document.addEventListener('keydown', (e) => {
+        if (state.activeTab !== 'study') return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          stepWord(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepWord(1);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          els.playBtn.click();
+        }
+      });
+
+      /* ---------------- Init ---------------- */
+      const syncSavedAt = loadSyncState();
+      buildDeck();
+      renderAll();
+
+      // Async IndexedDB fallback if localStorage was empty or older
+      loadFromIDB().then(raw => {
+        if (userInteracted || !raw) return;
+        const clean = sanitizeSavedState(raw);
+        if (clean && clean.savedAt > syncSavedAt) {
+          applySavedState(clean);
+          buildDeck();
+          renderAll();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
