@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="해커스 JLPT" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f8fafc" />
-  <title>해커스 JLPT N5~N3 단어장 (DAY 16~23)</title>
+  <title>해커스 JLPT N5~N3 단어장 (구글 시트 연동)</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -27,6 +27,8 @@
       --danger-soft: #fff1f2;
       --amber: #f59e0b;
       --amber-soft: #fffbeb;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
       --radius-lg: 20px;
@@ -83,7 +85,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
@@ -101,7 +103,7 @@
       white-space: nowrap;
     }
 
-    .brand-sub {
+    .sync-badge {
       font-size: 11px;
       font-weight: 700;
       color: var(--primary);
@@ -109,9 +111,29 @@
       padding: 2px 7px;
       border-radius: 999px;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
     }
 
-    .sound-test-btn {
+    .sync-badge.live {
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .sync-badge.warn {
+      color: #b45309;
+      background: var(--amber-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .top-pill-btn {
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -120,14 +142,14 @@
       color: var(--text-sub);
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 9px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
       box-shadow: var(--shadow-sm);
     }
 
-    .sound-test-btn:active {
+    .top-pill-btn:active {
       transform: scale(0.96);
       background: var(--surface-soft);
     }
@@ -751,9 +773,12 @@
       <div class="header-top">
         <div class="brand">
           <span class="brand-title">해커스 JLPT N5~N3</span>
-          <span class="brand-sub">DAY 16~23</span>
+          <span id="syncBadge" class="sync-badge">시트 연결 중</span>
         </div>
-        <button type="button" id="soundTestBtn" class="sound-test-btn">🔊 소리 테스트</button>
+        <div class="header-actions">
+          <button type="button" id="syncRefreshBtn" class="top-pill-btn" title="구글 시트에서 최신 단어 다시 불러오기">↻ 동기화</button>
+          <button type="button" id="soundTestBtn" class="top-pill-btn">🔊 테스트</button>
+        </div>
       </div>
 
       <nav class="tabs" role="tablist">
@@ -862,32 +887,24 @@
     (function () {
       'use strict';
 
-      const WORDS = [{"id": 1146, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "本日", "reading": "ほんじつ", "meaning": "오늘, 금일"}, {"id": 1147, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明日", "reading": "あす", "meaning": "내일, 가까운 미래"}, {"id": 1148, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "前日", "reading": "ぜんじつ", "meaning": "전날"}, {"id": 1149, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "当日", "reading": "とうじつ", "meaning": "당일"}, {"id": 1150, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌日", "reading": "よくじつ", "meaning": "다음날, 익일"}, {"id": 1151, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後日", "reading": "ごじつ", "meaning": "후일(앞으로 다가올 날)"}, {"id": 1152, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "半日", "reading": "はんにち", "meaning": "한나절(하루의 반)"}, {"id": 1153, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "平日", "reading": "へいじつ", "meaning": "평일"}, {"id": 1154, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "中旬", "reading": "ちゅうじゅん", "meaning": "중순"}, {"id": 1155, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "月日", "reading": "がっぴ", "meaning": "월일"}, {"id": 1156, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "年中", "reading": "ねんじゅう", "meaning": "항상, 늘, 연중"}, {"id": 1157, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "次の年", "reading": "つぎのとし", "meaning": "다음 해"}, {"id": 1158, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌年", "reading": "よくねん", "meaning": "이듬해, 내년"}, {"id": 1159, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後で", "reading": "あとで", "meaning": "나중에"}, {"id": 1160, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "以降", "reading": "いこう", "meaning": "이후"}, {"id": 1161, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "直後", "reading": "ちょくご", "meaning": "직후"}, {"id": 1162, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後期", "reading": "こうき", "meaning": "(일정 기간을 둘 혹은 셋으로 나눴을 때 가장) 뒤의 시기, 후기"}, {"id": 1163, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "早速", "reading": "さっそく", "meaning": "즉시"}, {"id": 1164, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "さっき", "meaning": "아까, 조금 전"}, {"id": 1165, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "少し前に", "reading": "すこしまえに", "meaning": "조금 전에"}, {"id": 1166, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たまたま", "meaning": "우연히, 때마침"}, {"id": 1167, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たった", "meaning": "단, 겨우"}, {"id": 1168, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "しばらく", "meaning": "잠시, 잠깐, 오래간만"}, {"id": 1169, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "この頃", "reading": "このごろ", "meaning": "요즘"}, {"id": 1170, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "とっくに", "meaning": "벌써, 훨씬 전에"}, {"id": 1171, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "朝晩", "reading": "あさばん", "meaning": "아침저녁"}, {"id": 1172, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "経つ", "reading": "たつ", "meaning": "(시간이) 지나다, 경과하다"}, {"id": 1173, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "過ぎる", "reading": "すぎる", "meaning": "(시간, 장소를) 지나다"}, {"id": 1174, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明ける", "reading": "あける", "meaning": "(기간이) 끝나다, (날이) 밝다"}, {"id": 1175, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "夜が明ける", "reading": "よがあける", "meaning": "날이 새다, 밤이 밝아지다"}, {"id": 1176, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "数字", "reading": "すうじ", "meaning": "숫자"}, {"id": 1177, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "秒", "reading": "びょう", "meaning": "초"}, {"id": 1178, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "複数", "reading": "ふくすう", "meaning": "여러 개, 복수"}, {"id": 1179, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "約", "reading": "やく", "meaning": "약(어떤 수량에 가까운 정도)"}, {"id": 1180, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "およそ", "meaning": "대략, 약 / 대강, 대충"}, {"id": 1181, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "倍", "reading": "ばい", "meaning": "배, 2배"}, {"id": 1182, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "程度", "reading": "ていど", "meaning": "정도"}, {"id": 1183, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "余る", "reading": "あまる", "meaning": "남다, 넘치다"}, {"id": 1184, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "分ける", "reading": "わける", "meaning": "나누다"}, {"id": 1185, "day": "DAY 17", "topic": "인간관계", "kanji": "娘", "reading": "むすめ", "meaning": "딸"}, {"id": 1186, "day": "DAY 17", "topic": "인간관계", "kanji": "息子", "reading": "むすこ", "meaning": "아들"}, {"id": 1187, "day": "DAY 17", "topic": "인간관계", "kanji": "家内", "reading": "かない", "meaning": "아내"}, {"id": 1188, "day": "DAY 17", "topic": "인간관계", "kanji": "夫人", "reading": "ふじん", "meaning": "부인"}, {"id": 1189, "day": "DAY 17", "topic": "인간관계", "kanji": "夫婦", "reading": "ふうふ", "meaning": "부부"}, {"id": 1190, "day": "DAY 17", "topic": "인간관계", "kanji": "孫", "reading": "まご", "meaning": "손자"}, {"id": 1191, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "めい", "meaning": "조카딸"}, {"id": 1192, "day": "DAY 17", "topic": "인간관계", "kanji": "親しい", "reading": "したしい", "meaning": "친하다, 가깝다"}, {"id": 1193, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "ばらばら", "meaning": "뿔뿔이 (관련어: ばらばらだ 제각기 다르다, 여기저기 흩어져 있다)"}, {"id": 1194, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "しゃべる", "meaning": "수다 떨다, 말하다"}, {"id": 1195, "day": "DAY 17", "topic": "인간관계", "kanji": "自慢", "reading": "じまん", "meaning": "자랑"}, {"id": 1196, "day": "DAY 17", "topic": "인간관계", "kanji": "友情", "reading": "ゆうじょう", "meaning": "우정"}, {"id": 1197, "day": "DAY 17", "topic": "인간관계", "kanji": "交際", "reading": "こうさい", "meaning": "교제"}, {"id": 1198, "day": "DAY 17", "topic": "인간관계", "kanji": "仲間", "reading": "なかま", "meaning": "동료, 친구"}, {"id": 1199, "day": "DAY 17", "topic": "인간관계", "kanji": "後輩", "reading": "こうはい", "meaning": "후배"}, {"id": 1200, "day": "DAY 17", "topic": "인간관계", "kanji": "同期", "reading": "どうき", "meaning": "동기(같은 연도에 입학·입사한 사람)"}, {"id": 1201, "day": "DAY 17", "topic": "인간관계", "kanji": "得る", "reading": "える", "meaning": "얻다"}, {"id": 1202, "day": "DAY 17", "topic": "인간관계", "kanji": "支える", "reading": "ささえる", "meaning": "지지하다, 버티다"}, {"id": 1203, "day": "DAY 17", "topic": "인간관계", "kanji": "信じる", "reading": "しんじる", "meaning": "믿다"}, {"id": 1204, "day": "DAY 17", "topic": "인간관계", "kanji": "結ぶ", "reading": "むすぶ", "meaning": "맺다, 묶다, 잇다"}, {"id": 1205, "day": "DAY 17", "topic": "인간관계", "kanji": "期待", "reading": "きたい", "meaning": "기대"}, {"id": 1206, "day": "DAY 17", "topic": "인간관계", "kanji": "頼る", "reading": "たよる", "meaning": "의지하다"}, {"id": 1207, "day": "DAY 17", "topic": "인간관계", "kanji": "事情", "reading": "じじょう", "meaning": "사정"}, {"id": 1208, "day": "DAY 17", "topic": "인간관계", "kanji": "お互いに", "reading": "おたがいに", "meaning": "서로"}, {"id": 1209, "day": "DAY 17", "topic": "인간관계", "kanji": "知り合う", "reading": "しりあう", "meaning": "알게 되다, 아는 사이가 되다 (관련어: 知り合い しりあい 아는 사람, 지인)"}, {"id": 1210, "day": "DAY 17", "topic": "인간관계", "kanji": "怒鳴る", "reading": "どなる", "meaning": "고함치다, 호통치다"}, {"id": 1211, "day": "DAY 17", "topic": "인간관계", "kanji": "個人", "reading": "こじん", "meaning": "개인"}, {"id": 1212, "day": "DAY 17", "topic": "인간관계", "kanji": "相手", "reading": "あいて", "meaning": "상대"}, {"id": 1213, "day": "DAY 17", "topic": "인간관계", "kanji": "他人", "reading": "たにん", "meaning": "타인"}, {"id": 1214, "day": "DAY 17", "topic": "인간관계", "kanji": "知人", "reading": "ちじん", "meaning": "지인"}, {"id": 1215, "day": "DAY 17", "topic": "인간관계", "kanji": "信用", "reading": "しんよう", "meaning": "신용"}, {"id": 1216, "day": "DAY 17", "topic": "인간관계", "kanji": "信頼", "reading": "しんらい", "meaning": "신뢰"}, {"id": 1217, "day": "DAY 17", "topic": "인간관계", "kanji": "深まる", "reading": "ふかまる", "meaning": "깊어지다"}, {"id": 1218, "day": "DAY 17", "topic": "인간관계", "kanji": "別れる", "reading": "わかれる", "meaning": "헤어지다 (관련어: 別れ わかれ 헤어짐, 이별)"}, {"id": 1219, "day": "DAY 17", "topic": "인간관계", "kanji": "申し訳ない", "reading": "もうしわけない", "meaning": "미안하다, 죄송하다"}, {"id": 1220, "day": "DAY 17", "topic": "인간관계", "kanji": "各自", "reading": "かくじ", "meaning": "각자"}, {"id": 1221, "day": "DAY 17", "topic": "인간관계", "kanji": "迷惑", "reading": "めいわく", "meaning": "민폐, 성가심 (관련어: 迷惑だ めいわくだ 민폐이다, 성가시다)"}, {"id": 1222, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おわびする", "meaning": "사과하다"}, {"id": 1223, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おじゃまする", "meaning": "방문하다, 실례하다"}, {"id": 1224, "day": "DAY 18", "topic": "일상생활", "kanji": "日常", "reading": "にちじょう", "meaning": "일상"}, {"id": 1225, "day": "DAY 18", "topic": "일상생활", "kanji": "暮らす", "reading": "くらす", "meaning": "살다, 생활하다 (관련어: 暮らし くらし 생활)"}, {"id": 1226, "day": "DAY 18", "topic": "일상생활", "kanji": "一人暮らし", "reading": "ひとりぐらし", "meaning": "혼자 삶, 독신 생활"}, {"id": 1227, "day": "DAY 18", "topic": "일상생활", "kanji": "普段", "reading": "ふだん", "meaning": "평소"}, {"id": 1228, "day": "DAY 18", "topic": "일상생활", "kanji": "常に", "reading": "つねに", "meaning": "항상"}, {"id": 1229, "day": "DAY 18", "topic": "일상생활", "kanji": "基本的だ", "reading": "きほんてきだ", "meaning": "기본적이다"}, {"id": 1230, "day": "DAY 18", "topic": "일상생활", "kanji": "偶然", "reading": "ぐうぜん", "meaning": "우연히, 우연"}, {"id": 1231, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっくり", "meaning": "몽땅, 그대로"}, {"id": 1232, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "うっかり", "meaning": "깜빡, 무심코"}, {"id": 1233, "day": "DAY 18", "topic": "일상생활", "kanji": "癖", "reading": "くせ", "meaning": "버릇, 습관"}, {"id": 1234, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっと", "meaning": "살짝"}, {"id": 1235, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "こっそり", "meaning": "살며시, 가만히, 몰래"}, {"id": 1236, "day": "DAY 18", "topic": "일상생활", "kanji": "睡眠", "reading": "すいみん", "meaning": "수면"}, {"id": 1237, "day": "DAY 18", "topic": "일상생활", "kanji": "映る", "reading": "うつる", "meaning": "비치다"}, {"id": 1238, "day": "DAY 18", "topic": "일상생활", "kanji": "見かける", "reading": "みかける", "meaning": "보다, 눈에 띄다, 언뜻 보다"}, {"id": 1239, "day": "DAY 18", "topic": "일상생활", "kanji": "済ます", "reading": "すます", "meaning": "끝내다, 마치다"}, {"id": 1240, "day": "DAY 18", "topic": "일상생활", "kanji": "郵便", "reading": "ゆうびん", "meaning": "우편"}, {"id": 1241, "day": "DAY 18", "topic": "일상생활", "kanji": "役立つ", "reading": "やくだつ", "meaning": "도움이 되다, 쓸모가 있다 (관련어: 役に立つ やくにたつ 도움이 되다)"}, {"id": 1242, "day": "DAY 18", "topic": "일상생활", "kanji": "助かる", "reading": "たすかる", "meaning": "도움이 되다, 살아나다"}, {"id": 1243, "day": "DAY 18", "topic": "일상생활", "kanji": "返納", "reading": "へんのう", "meaning": "반납(도로 돌려줌)"}, {"id": 1244, "day": "DAY 18", "topic": "일상생활", "kanji": "留守番電話", "reading": "るすばんでんわ", "meaning": "자동 응답기"}, {"id": 1245, "day": "DAY 18", "topic": "일상생활", "kanji": "放す", "reading": "はなす", "meaning": "놓다"}, {"id": 1246, "day": "DAY 18", "topic": "일상생활", "kanji": "騒がしい", "reading": "さわがしい", "meaning": "시끄럽다, 소란하다"}, {"id": 1247, "day": "DAY 18", "topic": "일상생활", "kanji": "会計", "reading": "かいけい", "meaning": "(대금) 계산"}, {"id": 1248, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "おごる", "meaning": "한턱내다"}, {"id": 1249, "day": "DAY 18", "topic": "일상생활", "kanji": "支払う", "reading": "しはらう", "meaning": "지불하다 (관련어: 支払い しはらい 지불)"}, {"id": 1250, "day": "DAY 18", "topic": "일상생활", "kanji": "稼ぐ", "reading": "かせぐ", "meaning": "벌다"}, {"id": 1251, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "ぶつける", "meaning": "부딪치다"}, {"id": 1252, "day": "DAY 18", "topic": "일상생활", "kanji": "転ぶ", "reading": "ころぶ", "meaning": "구르다, 넘어지다"}, {"id": 1253, "day": "DAY 18", "topic": "일상생활", "kanji": "困る", "reading": "こまる", "meaning": "곤란하다"}, {"id": 1254, "day": "DAY 18", "topic": "일상생활", "kanji": "割れる", "reading": "われる", "meaning": "갈라지다, 깨지다, 나누어지다"}, {"id": 1255, "day": "DAY 18", "topic": "일상생활", "kanji": "苦労", "reading": "くろう", "meaning": "고생"}, {"id": 1256, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "やぶる", "meaning": "(약속 등을) 깨다, 찢다"}, {"id": 1257, "day": "DAY 18", "topic": "일상생활", "kanji": "切れる", "reading": "きれる", "meaning": "다 되다, 떨어지다"}, {"id": 1258, "day": "DAY 18", "topic": "일상생활", "kanji": "手に入る", "reading": "てにはいる", "meaning": "손에 들어오다, 가지다"}, {"id": 1259, "day": "DAY 18", "topic": "일상생활", "kanji": "横になる", "reading": "よこになる", "meaning": "눕다"}, {"id": 1260, "day": "DAY 18", "topic": "일상생활", "kanji": "お茶を入れる", "reading": "おちゃをいれる", "meaning": "차를 끓여 내다"}, {"id": 1261, "day": "DAY 18", "topic": "일상생활", "kanji": "お腹がすく", "reading": "おなかがすく", "meaning": "배가 고프다"}, {"id": 1262, "day": "DAY 18", "topic": "일상생활", "kanji": "気がつく", "reading": "きがつく", "meaning": "깨닫다, 알아차리다"}, {"id": 1263, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "最新", "reading": "さいしん", "meaning": "최신"}, {"id": 1264, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "新ただ", "reading": "あらただ", "meaning": "새롭다"}, {"id": 1265, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中古", "reading": "ちゅうこ", "meaning": "중고"}, {"id": 1266, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "商品", "reading": "しょうひん", "meaning": "상품"}, {"id": 1267, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "短い", "reading": "みじかい", "meaning": "짧다"}, {"id": 1268, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "厚い", "reading": "あつい", "meaning": "두껍다, 두텁다"}, {"id": 1269, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "底", "reading": "そこ", "meaning": "바닥, 속"}, {"id": 1270, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中身", "reading": "なかみ", "meaning": "내용물, 알맹이, 속에 든 것"}, {"id": 1271, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大きさ", "reading": "おおきさ", "meaning": "크기"}, {"id": 1272, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "模様", "reading": "もよう", "meaning": "모양, 무늬"}, {"id": 1273, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "柄", "reading": "がら", "meaning": "무늬"}, {"id": 1274, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "緑", "reading": "みどり", "meaning": "초록, 녹색"}, {"id": 1275, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "銀色", "reading": "ぎんいろ", "meaning": "은색"}, {"id": 1276, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "材料", "reading": "ざいりょう", "meaning": "재료"}, {"id": 1277, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "原料", "reading": "げんりょう", "meaning": "원료"}, {"id": 1278, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "きつい", "meaning": "꼭 끼다, 심하다"}, {"id": 1279, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "ゆるい", "meaning": "헐렁하다, 완만하다"}, {"id": 1280, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "満足", "reading": "まんぞく", "meaning": "만족 (관련어: 満足だ まんぞくだ 만족하다)"}, {"id": 1281, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "実際", "reading": "じっさい", "meaning": "실제"}, {"id": 1282, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "種類", "reading": "しゅるい", "meaning": "종류"}, {"id": 1283, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大量", "reading": "たいりょう", "meaning": "대량"}, {"id": 1284, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "多様だ", "reading": "たようだ", "meaning": "다양하다"}, {"id": 1285, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "上げる", "reading": "あげる", "meaning": "올리다"}, {"id": 1286, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "郵送", "reading": "ゆうそう", "meaning": "우송"}, {"id": 1287, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "配達", "reading": "はいたつ", "meaning": "배달"}, {"id": 1288, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "扱う", "reading": "あつかう", "meaning": "취급하다, 다루다"}, {"id": 1289, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "専用", "reading": "せんよう", "meaning": "전용"}, {"id": 1290, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "あらゆる", "meaning": "온갖, 모든"}, {"id": 1291, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "価格", "reading": "かかく", "meaning": "가격"}, {"id": 1292, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "割引", "reading": "わりびき", "meaning": "할인"}, {"id": 1293, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "決心", "reading": "けっしん", "meaning": "결심"}, {"id": 1294, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "交換", "reading": "こうかん", "meaning": "교환"}, {"id": 1295, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "かかる", "meaning": "(비용·시간 등이) 들다"}, {"id": 1296, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "発売", "reading": "はつばい", "meaning": "발매"}, {"id": 1297, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "販売", "reading": "はんばい", "meaning": "판매"}, {"id": 1298, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "売れる", "reading": "うれる", "meaning": "팔리다"}, {"id": 1299, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "払い戻す", "reading": "はらいもどす", "meaning": "환불하다"}, {"id": 1300, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "気に入る", "reading": "きにいる", "meaning": "마음에 들다"}, {"id": 1301, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "めったにない", "meaning": "좀처럼 없다"}, {"id": 1302, "day": "DAY 20", "topic": "음식·요리", "kanji": "貝", "reading": "かい", "meaning": "조개"}, {"id": 1303, "day": "DAY 20", "topic": "음식·요리", "kanji": "豆", "reading": "まめ", "meaning": "콩"}, {"id": 1304, "day": "DAY 20", "topic": "음식·요리", "kanji": "油", "reading": "あぶら", "meaning": "기름"}, {"id": 1305, "day": "DAY 20", "topic": "음식·요리", "kanji": "米", "reading": "こめ", "meaning": "쌀"}, {"id": 1306, "day": "DAY 20", "topic": "음식·요리", "kanji": "塩", "reading": "しお", "meaning": "소금"}, {"id": 1307, "day": "DAY 20", "topic": "음식·요리", "kanji": "芋", "reading": "いも", "meaning": "고구마, 감자"}, {"id": 1308, "day": "DAY 20", "topic": "음식·요리", "kanji": "粉", "reading": "こな", "meaning": "가루, 분말"}, {"id": 1309, "day": "DAY 20", "topic": "음식·요리", "kanji": "皮", "reading": "かわ", "meaning": "껍질, 가죽"}, {"id": 1310, "day": "DAY 20", "topic": "음식·요리", "kanji": "団子", "reading": "だんご", "meaning": "당고(경단)"}, {"id": 1311, "day": "DAY 20", "topic": "음식·요리", "kanji": "緑茶", "reading": "りょくちゃ", "meaning": "녹차"}, {"id": 1312, "day": "DAY 20", "topic": "음식·요리", "kanji": "各地", "reading": "かくち", "meaning": "각지"}, {"id": 1313, "day": "DAY 20", "topic": "음식·요리", "kanji": "各国", "reading": "かっこく", "meaning": "각국"}, {"id": 1314, "day": "DAY 20", "topic": "음식·요리", "kanji": "嫌う", "reading": "きらう", "meaning": "싫어하다"}, {"id": 1315, "day": "DAY 20", "topic": "음식·요리", "kanji": "朝食", "reading": "ちょうしょく", "meaning": "아침 (식사)"}, {"id": 1316, "day": "DAY 20", "topic": "음식·요리", "kanji": "昼食", "reading": "ちゅうしょく", "meaning": "점심 (식사)"}, {"id": 1317, "day": "DAY 20", "topic": "음식·요리", "kanji": "小食", "reading": "しょうしょく", "meaning": "소식, 적게 먹는 것"}, {"id": 1318, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ずいぶん", "meaning": "대단히, 몹시"}, {"id": 1319, "day": "DAY 20", "topic": "음식·요리", "kanji": "割合", "reading": "わりあい", "meaning": "비율"}, {"id": 1320, "day": "DAY 20", "topic": "음식·요리", "kanji": "容器", "reading": "ようき", "meaning": "용기, 그릇"}, {"id": 1321, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "こぼす", "meaning": "엎지르다, 흘리다"}, {"id": 1322, "day": "DAY 20", "topic": "음식·요리", "kanji": "別々", "reading": "べつべつ", "meaning": "따로따로, 각각 (관련어: 別々だ べつべつだ 따로따로다, 서로 다르다)"}, {"id": 1323, "day": "DAY 20", "topic": "음식·요리", "kanji": "飲み物代", "reading": "のみものだい", "meaning": "음료값"}, {"id": 1324, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷める", "reading": "さめる", "meaning": "식다"}, {"id": 1325, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ぬるい", "meaning": "(액체가) 미지근하다"}, {"id": 1326, "day": "DAY 20", "topic": "음식·요리", "kanji": "残す", "reading": "のこす", "meaning": "남기다"}, {"id": 1327, "day": "DAY 20", "topic": "음식·요리", "kanji": "深刻だ", "reading": "しんこくだ", "meaning": "심각하다"}, {"id": 1328, "day": "DAY 20", "topic": "음식·요리", "kanji": "焼く", "reading": "やく", "meaning": "굽다, 태우다"}, {"id": 1329, "day": "DAY 20", "topic": "음식·요리", "kanji": "焦げる", "reading": "こげる", "meaning": "검게 타다, 그을리다, 눌다"}, {"id": 1330, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "かきまぜる", "meaning": "뒤섞다"}, {"id": 1331, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "しぼる", "meaning": "(쥐어)짜다, 좁히다"}, {"id": 1332, "day": "DAY 20", "topic": "음식·요리", "kanji": "温める/暖める", "reading": "あたためる", "meaning": "데우다"}, {"id": 1333, "day": "DAY 20", "topic": "음식·요리", "kanji": "剥く", "reading": "むく", "meaning": "(껍질을) 까다, 벗기다"}, {"id": 1334, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ゆでる", "meaning": "삶다"}, {"id": 1335, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷凍", "reading": "れいとう", "meaning": "냉동"}, {"id": 1336, "day": "DAY 20", "topic": "음식·요리", "kanji": "固い", "reading": "かたい", "meaning": "딱딱하다"}, {"id": 1337, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "たっぷり", "meaning": "듬뿍, 충분히"}, {"id": 1338, "day": "DAY 20", "topic": "음식·요리", "kanji": "分量", "reading": "ぶんりょう", "meaning": "분량"}, {"id": 1339, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間", "reading": "てま", "meaning": "(일하는 데 드는) 수고, 시간"}, {"id": 1340, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間がかかる", "reading": "てまがかかる", "meaning": "손이 많이 가다"}, {"id": 1341, "day": "DAY 21", "topic": "식당", "kanji": "代表的だ", "reading": "だいひょうてきだ", "meaning": "대표적이다"}, {"id": 1342, "day": "DAY 21", "topic": "식당", "kanji": "正常", "reading": "せいじょう", "meaning": "정상(제대로인 상태) (관련어: 正常だ せいじょうだ 정상이다)"}, {"id": 1343, "day": "DAY 21", "topic": "식당", "kanji": "休日", "reading": "きゅうじつ", "meaning": "휴일"}, {"id": 1344, "day": "DAY 21", "topic": "식당", "kanji": "最終日", "reading": "さいしゅうび", "meaning": "마지막 날"}, {"id": 1345, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "うわさ", "meaning": "소문"}, {"id": 1346, "day": "DAY 21", "topic": "식당", "kanji": "実力", "reading": "じつりょく", "meaning": "실력"}, {"id": 1347, "day": "DAY 21", "topic": "식당", "kanji": "中華", "reading": "ちゅうか", "meaning": "중화"}, {"id": 1348, "day": "DAY 21", "topic": "식당", "kanji": "専門家", "reading": "せんもんか", "meaning": "전문가"}, {"id": 1349, "day": "DAY 21", "topic": "식당", "kanji": "看板", "reading": "かんばん", "meaning": "간판"}, {"id": 1350, "day": "DAY 21", "topic": "식당", "kanji": "慌ただしい", "reading": "あわただしい", "meaning": "분주하다, 바쁘다"}, {"id": 1351, "day": "DAY 21", "topic": "식당", "kanji": "色々だ", "reading": "いろいろだ", "meaning": "여러 가지다 (관련어: 色々 いろいろ 여러 가지)"}, {"id": 1352, "day": "DAY 21", "topic": "식당", "kanji": "全て", "reading": "すべて", "meaning": "모두, 모조리"}, {"id": 1353, "day": "DAY 21", "topic": "식당", "kanji": "主に", "reading": "おもに", "meaning": "주로"}, {"id": 1354, "day": "DAY 21", "topic": "식당", "kanji": "詳しい", "reading": "くわしい", "meaning": "상세하다, 정통하다"}, {"id": 1355, "day": "DAY 21", "topic": "식당", "kanji": "食べ放題", "reading": "たべほうだい", "meaning": "무제한으로 먹을 수 있음"}, {"id": 1356, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "おしまい", "meaning": "끝"}, {"id": 1357, "day": "DAY 21", "topic": "식당", "kanji": "新鮮だ", "reading": "しんせんだ", "meaning": "신선하다 (관련어: 新鮮 しんせん 신선)"}, {"id": 1358, "day": "DAY 21", "topic": "식당", "kanji": "順番", "reading": "じゅんばん", "meaning": "순번, 차례"}, {"id": 1359, "day": "DAY 21", "topic": "식당", "kanji": "多少", "reading": "たしょう", "meaning": "다소"}, {"id": 1360, "day": "DAY 21", "topic": "식당", "kanji": "食器", "reading": "しょっき", "meaning": "식기"}, {"id": 1361, "day": "DAY 21", "topic": "식당", "kanji": "外食", "reading": "がいしょく", "meaning": "외식"}, {"id": 1362, "day": "DAY 21", "topic": "식당", "kanji": "持ち帰る", "reading": "もちかえる", "meaning": "테이크아웃하다, 가지고 돌아가다 (관련어: 持ち帰り もちかえり 테이크아웃, 포장 판매)"}, {"id": 1363, "day": "DAY 21", "topic": "식당", "kanji": "相当", "reading": "そうとう", "meaning": "상당히 (관련어: 相当だ そうとうだ 상당하다)"}, {"id": 1364, "day": "DAY 21", "topic": "식당", "kanji": "鍋料理", "reading": "なべりょうり", "meaning": "냄비 요리"}, {"id": 1365, "day": "DAY 21", "topic": "식당", "kanji": "味わう", "reading": "あじわう", "meaning": "맛보다, 감상하다"}, {"id": 1366, "day": "DAY 21", "topic": "식당", "kanji": "盛んだ", "reading": "さかんだ", "meaning": "활발하다, 번성하다"}, {"id": 1367, "day": "DAY 21", "topic": "식당", "kanji": "商売", "reading": "しょうばい", "meaning": "장사"}, {"id": 1368, "day": "DAY 21", "topic": "식당", "kanji": "相変わらず", "reading": "あいかわらず", "meaning": "변함없이, 여전히"}, {"id": 1369, "day": "DAY 21", "topic": "식당", "kanji": "問い合わせる", "reading": "といあわせる", "meaning": "문의하다 (관련어: 問い合わせ といあわせ 문의)"}, {"id": 1370, "day": "DAY 21", "topic": "식당", "kanji": "提供", "reading": "ていきょう", "meaning": "제공"}, {"id": 1371, "day": "DAY 21", "topic": "식당", "kanji": "駅前", "reading": "えきまえ", "meaning": "역 앞"}, {"id": 1372, "day": "DAY 21", "topic": "식당", "kanji": "売り上げ", "reading": "うりあげ", "meaning": "매상, 매출"}, {"id": 1373, "day": "DAY 21", "topic": "식당", "kanji": "過去", "reading": "かこ", "meaning": "과거"}, {"id": 1374, "day": "DAY 21", "topic": "식당", "kanji": "清潔だ", "reading": "せいけつだ", "meaning": "청결하다 (관련어: 清潔 せいけつ 청결)"}, {"id": 1375, "day": "DAY 21", "topic": "식당", "kanji": "一般化", "reading": "いっぱんか", "meaning": "일반화"}, {"id": 1376, "day": "DAY 21", "topic": "식당", "kanji": "雇う", "reading": "やとう", "meaning": "고용하다"}, {"id": 1377, "day": "DAY 21", "topic": "식당", "kanji": "勧める", "reading": "すすめる", "meaning": "권하다"}, {"id": 1378, "day": "DAY 21", "topic": "식당", "kanji": "拡張", "reading": "かくちょう", "meaning": "확장"}, {"id": 1379, "day": "DAY 21", "topic": "식당", "kanji": "改造", "reading": "かいぞう", "meaning": "개조"}, {"id": 1380, "day": "DAY 22", "topic": "안내·홍보", "kanji": "宣伝", "reading": "せんでん", "meaning": "선전"}, {"id": 1381, "day": "DAY 22", "topic": "안내·홍보", "kanji": "広告", "reading": "こうこく", "meaning": "광고"}, {"id": 1382, "day": "DAY 22", "topic": "안내·홍보", "kanji": "大会", "reading": "たいかい", "meaning": "대회"}, {"id": 1383, "day": "DAY 22", "topic": "안내·홍보", "kanji": "行事", "reading": "ぎょうじ", "meaning": "행사"}, {"id": 1384, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定期的だ", "reading": "ていきてきだ", "meaning": "정기적이다"}, {"id": 1385, "day": "DAY 22", "topic": "안내·홍보", "kanji": "禁止", "reading": "きんし", "meaning": "금지"}, {"id": 1386, "day": "DAY 22", "topic": "안내·홍보", "kanji": "追加", "reading": "ついか", "meaning": "추가"}, {"id": 1387, "day": "DAY 22", "topic": "안내·홍보", "kanji": "位置", "reading": "いち", "meaning": "위치"}, {"id": 1388, "day": "DAY 22", "topic": "안내·홍보", "kanji": "情報", "reading": "じょうほう", "meaning": "정보"}, {"id": 1389, "day": "DAY 22", "topic": "안내·홍보", "kanji": "日時", "reading": "にちじ", "meaning": "일시"}, {"id": 1390, "day": "DAY 22", "topic": "안내·홍보", "kanji": "人数", "reading": "にんずう", "meaning": "인원수"}, {"id": 1391, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定員", "reading": "ていいん", "meaning": "정원, 정해진 인원"}, {"id": 1392, "day": "DAY 22", "topic": "안내·홍보", "kanji": "身分証明書 / 身分証", "reading": "みぶんしょうめいしょ / みぶんしょう", "meaning": "신분증"}, {"id": 1393, "day": "DAY 22", "topic": "안내·홍보", "kanji": "具体的だ", "reading": "ぐたいてきだ", "meaning": "구체적이다"}, {"id": 1394, "day": "DAY 22", "topic": "안내·홍보", "kanji": "詳細", "reading": "しょうさい", "meaning": "자세한 내용, 상세"}, {"id": 1395, "day": "DAY 22", "topic": "안내·홍보", "kanji": "各日", "reading": "かくじつ", "meaning": "각각의 날짜"}, {"id": 1396, "day": "DAY 22", "topic": "안내·홍보", "kanji": "下記", "reading": "かき", "meaning": "하기, 아래의 내용"}, {"id": 1397, "day": "DAY 22", "topic": "안내·홍보", "kanji": "事項", "reading": "じこう", "meaning": "사항"}, {"id": 1398, "day": "DAY 22", "topic": "안내·홍보", "kanji": "除く", "reading": "のぞく", "meaning": "제외하다, 제거하다"}, {"id": 1399, "day": "DAY 22", "topic": "안내·홍보", "kanji": "含む", "reading": "ふくむ", "meaning": "포함하다"}, {"id": 1400, "day": "DAY 22", "topic": "안내·홍보", "kanji": "知らせる", "reading": "しらせる", "meaning": "알리다 (관련어: 知らせ しらせ 통지, 안내, 소식)"}, {"id": 1401, "day": "DAY 22", "topic": "안내·홍보", "kanji": "参加", "reading": "さんか", "meaning": "참가 (관련어: 参加費 さんかひ 참가비)"}, {"id": 1402, "day": "DAY 22", "topic": "안내·홍보", "kanji": "係員", "reading": "かかりいん", "meaning": "담당자"}, {"id": 1403, "day": "DAY 22", "topic": "안내·홍보", "kanji": "受け持ち", "reading": "うけもち", "meaning": "담당, 담당자"}, {"id": 1404, "day": "DAY 22", "topic": "안내·홍보", "kanji": "実施", "reading": "じっし", "meaning": "실시"}, {"id": 1405, "day": "DAY 22", "topic": "안내·홍보", "kanji": "配る", "reading": "くばる", "meaning": "나누어 주다"}, {"id": 1406, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申請", "reading": "しんせい", "meaning": "신청"}, {"id": 1407, "day": "DAY 22", "topic": "안내·홍보", "kanji": "授業料", "reading": "じゅぎょうりょう", "meaning": "수업료"}, {"id": 1408, "day": "DAY 22", "topic": "안내·홍보", "kanji": "終了", "reading": "しゅうりょう", "meaning": "종료"}, {"id": 1409, "day": "DAY 22", "topic": "안내·홍보", "kanji": "材料費", "reading": "ざいりょうひ", "meaning": "재료비"}, {"id": 1410, "day": "DAY 22", "topic": "안내·홍보", "kanji": "持参", "reading": "じさん", "meaning": "지참"}, {"id": 1411, "day": "DAY 22", "topic": "안내·홍보", "kanji": "待ち合わせる", "reading": "まちあわせる", "meaning": "(사전에 시간과 장소를 정해서) 만나다, 만나기로 하다 (관련어: 待ち合わせ まちあわせ 만나기로 함)"}, {"id": 1412, "day": "DAY 22", "topic": "안내·홍보", "kanji": "締め切り", "reading": "しめきり", "meaning": "마감"}, {"id": 1413, "day": "DAY 22", "topic": "안내·홍보", "kanji": "招待状", "reading": "しょうたいじょう", "meaning": "초대장"}, {"id": 1414, "day": "DAY 22", "topic": "안내·홍보", "kanji": "歓迎会", "reading": "かんげいかい", "meaning": "환영회"}, {"id": 1415, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申込書 / 申し込み書", "reading": "もうしこみしょ", "meaning": "신청서"}, {"id": 1416, "day": "DAY 22", "topic": "안내·홍보", "kanji": "記入", "reading": "きにゅう", "meaning": "기입"}, {"id": 1417, "day": "DAY 22", "topic": "안내·홍보", "kanji": "前もって", "reading": "まえもって", "meaning": "사전에, 미리"}, {"id": 1418, "day": "DAY 22", "topic": "안내·홍보", "kanji": "別に", "reading": "べつに", "meaning": "특별히, 별도로"}, {"id": 1419, "day": "DAY 23", "topic": "날씨", "kanji": "暖かい", "reading": "あたたかい", "meaning": "따뜻하다, (분위기가) 온화하다"}, {"id": 1420, "day": "DAY 23", "topic": "날씨", "kanji": "温暖だ", "reading": "おんだんだ", "meaning": "온난하다"}, {"id": 1421, "day": "DAY 23", "topic": "날씨", "kanji": "気温", "reading": "きおん", "meaning": "기온"}, {"id": 1422, "day": "DAY 23", "topic": "날씨", "kanji": "温度", "reading": "おんど", "meaning": "온도"}, {"id": 1423, "day": "DAY 23", "topic": "날씨", "kanji": "低下", "reading": "ていか", "meaning": "저하"}, {"id": 1424, "day": "DAY 23", "topic": "날씨", "kanji": "低い", "reading": "ひくい", "meaning": "낮다"}, {"id": 1425, "day": "DAY 23", "topic": "날씨", "kanji": "最高", "reading": "さいこう", "meaning": "최고"}, {"id": 1426, "day": "DAY 23", "topic": "날씨", "kanji": "平均", "reading": "へいきん", "meaning": "평균"}, {"id": 1427, "day": "DAY 23", "topic": "날씨", "kanji": "平均的だ", "reading": "へいきんてきだ", "meaning": "평균적이다"}, {"id": 1428, "day": "DAY 23", "topic": "날씨", "kanji": "四季", "reading": "しき", "meaning": "사계절, 사계"}, {"id": 1429, "day": "DAY 23", "topic": "날씨", "kanji": "普通", "reading": "ふつう", "meaning": "보통, 대개"}, {"id": 1430, "day": "DAY 23", "topic": "날씨", "kanji": "波", "reading": "なみ", "meaning": "파도"}, {"id": 1431, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ますます", "meaning": "점점"}, {"id": 1432, "day": "DAY 23", "topic": "날씨", "kanji": "突然", "reading": "とつぜん", "meaning": "돌연, 갑자기"}, {"id": 1433, "day": "DAY 23", "topic": "날씨", "kanji": "急だ", "reading": "きゅうだ", "meaning": "갑작스럽다, 위급하다 (관련어: 急に きゅうに 갑자기, 급히)"}, {"id": 1434, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ちょっと", "meaning": "조금"}, {"id": 1435, "day": "DAY 23", "topic": "날씨", "kanji": "次第に", "reading": "しだいに", "meaning": "점점, 차츰"}, {"id": 1436, "day": "DAY 23", "topic": "날씨", "kanji": "前後", "reading": "ぜんご", "meaning": "전후, 앞뒤"}, {"id": 1437, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "そろそろ", "meaning": "슬슬, 이제"}, {"id": 1438, "day": "DAY 23", "topic": "날씨", "kanji": "長時間", "reading": "ちょうじかん", "meaning": "장시간"}, {"id": 1439, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "たぶん", "meaning": "아마"}, {"id": 1440, "day": "DAY 23", "topic": "날씨", "kanji": "眩しい", "reading": "まぶしい", "meaning": "눈부시다"}, {"id": 1441, "day": "DAY 23", "topic": "날씨", "kanji": "輝く", "reading": "かがやく", "meaning": "눈부시게 빛나다, 반짝이다"}, {"id": 1442, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ぴかぴか", "meaning": "반짝반짝 (관련어: ぴかぴかだ 반짝반짝하다)"}, {"id": 1443, "day": "DAY 23", "topic": "날씨", "kanji": "影響", "reading": "えいきょう", "meaning": "영향"}, {"id": 1444, "day": "DAY 23", "topic": "날씨", "kanji": "体調", "reading": "たいちょう", "meaning": "몸 상태"}, {"id": 1445, "day": "DAY 23", "topic": "날씨", "kanji": "爽やかだ", "reading": "さわやかだ", "meaning": "상쾌하다"}, {"id": 1446, "day": "DAY 23", "topic": "날씨", "kanji": "日当たり", "reading": "ひあたり", "meaning": "볕이 듦, 양지"}, {"id": 1447, "day": "DAY 23", "topic": "날씨", "kanji": "溶ける", "reading": "とける", "meaning": "녹다"}, {"id": 1448, "day": "DAY 23", "topic": "날씨", "kanji": "多量", "reading": "たりょう", "meaning": "다량"}, {"id": 1449, "day": "DAY 23", "topic": "날씨", "kanji": "観察", "reading": "かんさつ", "meaning": "관찰"}, {"id": 1450, "day": "DAY 23", "topic": "날씨", "kanji": "観測", "reading": "かんそく", "meaning": "관측"}, {"id": 1451, "day": "DAY 23", "topic": "날씨", "kanji": "予測", "reading": "よそく", "meaning": "예측"}, {"id": 1452, "day": "DAY 23", "topic": "날씨", "kanji": "乾燥", "reading": "かんそう", "meaning": "건조"}, {"id": 1453, "day": "DAY 23", "topic": "날씨", "kanji": "接近", "reading": "せっきん", "meaning": "접근"}, {"id": 1454, "day": "DAY 23", "topic": "날씨", "kanji": "湿気", "reading": "しっけ", "meaning": "습기"}, {"id": 1455, "day": "DAY 23", "topic": "날씨", "kanji": "真っ白だ", "reading": "まっしろだ", "meaning": "새하얗다 (관련어: 真っ白 まっしろ 새하얌)"}, {"id": 1456, "day": "DAY 23", "topic": "날씨", "kanji": "霧", "reading": "きり", "meaning": "안개"}, {"id": 1457, "day": "DAY 23", "topic": "날씨", "kanji": "現象", "reading": "げんしょう", "meaning": "현상"}];
-      const WORD_MAP = new Map(WORDS.map(w => [w.id, w]));
+      const SHEET_ID = '1_5PlgOoKcZhcNTuuH1R_rIzVgt38Td-tgX_Y4-w5c6M';
+      const SHEET_NAME = 'words';
+      const SHEET_GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
+      const SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-      const CHAPTERS = [
-        { key: 'ALL', label: '전체 (312단어)' },
-        { key: 'DAY 16', label: 'DAY 16 · 시기·숫자 관련 (39)' },
-        { key: 'DAY 17', label: 'DAY 17 · 인간관계 (39)' },
-        { key: 'DAY 18', label: 'DAY 18 · 일상생활 (39)' },
-        { key: 'DAY 19', label: 'DAY 19 · 제품·쇼핑 (39)' },
-        { key: 'DAY 20', label: 'DAY 20 · 음식·요리 (39)' },
-        { key: 'DAY 21', label: 'DAY 21 · 식당 (39)' },
-        { key: 'DAY 22', label: 'DAY 22 · 안내·홍보 (39)' },
-        { key: 'DAY 23', label: 'DAY 23 · 날씨 (39)' }
-      ];
+      const FALLBACK_WORDS = [{"id": 1146, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "本日", "reading": "ほんじつ", "meaning": "오늘, 금일"}, {"id": 1147, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明日", "reading": "あす", "meaning": "내일, 가까운 미래"}, {"id": 1148, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "前日", "reading": "ぜんじつ", "meaning": "전날"}, {"id": 1149, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "当日", "reading": "とうじつ", "meaning": "당일"}, {"id": 1150, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌日", "reading": "よくじつ", "meaning": "다음날, 익일"}, {"id": 1151, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後日", "reading": "ごじつ", "meaning": "후일(앞으로 다가올 날)"}, {"id": 1152, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "半日", "reading": "はんにち", "meaning": "한나절(하루의 반)"}, {"id": 1153, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "平日", "reading": "へいじつ", "meaning": "평일"}, {"id": 1154, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "中旬", "reading": "ちゅうじゅん", "meaning": "중순"}, {"id": 1155, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "月日", "reading": "がっぴ", "meaning": "월일"}, {"id": 1156, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "年中", "reading": "ねんじゅう", "meaning": "항상, 늘, 연중"}, {"id": 1157, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "次の年", "reading": "つぎのとし", "meaning": "다음 해"}, {"id": 1158, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "翌年", "reading": "よくねん", "meaning": "이듬해, 내년"}, {"id": 1159, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後で", "reading": "あとで", "meaning": "나중에"}, {"id": 1160, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "以降", "reading": "いこう", "meaning": "이후"}, {"id": 1161, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "直後", "reading": "ちょくご", "meaning": "직후"}, {"id": 1162, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "後期", "reading": "こうき", "meaning": "(일정 기간을 둘 혹은 셋으로 나눴을 때 가장) 뒤의 시기, 후기"}, {"id": 1163, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "早速", "reading": "さっそく", "meaning": "즉시"}, {"id": 1164, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "さっき", "meaning": "아까, 조금 전"}, {"id": 1165, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "少し前に", "reading": "すこしまえに", "meaning": "조금 전에"}, {"id": 1166, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たまたま", "meaning": "우연히, 때마침"}, {"id": 1167, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "たった", "meaning": "단, 겨우"}, {"id": 1168, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "しばらく", "meaning": "잠시, 잠깐, 오래간만"}, {"id": 1169, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "この頃", "reading": "このごろ", "meaning": "요즘"}, {"id": 1170, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "とっくに", "meaning": "벌써, 훨씬 전에"}, {"id": 1171, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "朝晩", "reading": "あさばん", "meaning": "아침저녁"}, {"id": 1172, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "経つ", "reading": "たつ", "meaning": "(시간이) 지나다, 경과하다"}, {"id": 1173, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "過ぎる", "reading": "すぎる", "meaning": "(시간, 장소를) 지나다"}, {"id": 1174, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "明ける", "reading": "あける", "meaning": "(기간이) 끝나다, (날이) 밝다"}, {"id": 1175, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "夜が明ける", "reading": "よがあける", "meaning": "날이 새다, 밤이 밝아지다"}, {"id": 1176, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "数字", "reading": "すうじ", "meaning": "숫자"}, {"id": 1177, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "秒", "reading": "びょう", "meaning": "초"}, {"id": 1178, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "複数", "reading": "ふくすう", "meaning": "여러 개, 복수"}, {"id": 1179, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "約", "reading": "やく", "meaning": "약(어떤 수량에 가까운 정도)"}, {"id": 1180, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "-", "reading": "およそ", "meaning": "대략, 약 / 대강, 대충"}, {"id": 1181, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "倍", "reading": "ばい", "meaning": "배, 2배"}, {"id": 1182, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "程度", "reading": "ていど", "meaning": "정도"}, {"id": 1183, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "余る", "reading": "あまる", "meaning": "남다, 넘치다"}, {"id": 1184, "day": "DAY 16", "topic": "시기·숫자 관련", "kanji": "分ける", "reading": "わける", "meaning": "나누다"}, {"id": 1185, "day": "DAY 17", "topic": "인간관계", "kanji": "娘", "reading": "むすめ", "meaning": "딸"}, {"id": 1186, "day": "DAY 17", "topic": "인간관계", "kanji": "息子", "reading": "むすこ", "meaning": "아들"}, {"id": 1187, "day": "DAY 17", "topic": "인간관계", "kanji": "家内", "reading": "かない", "meaning": "아내"}, {"id": 1188, "day": "DAY 17", "topic": "인간관계", "kanji": "夫人", "reading": "ふじん", "meaning": "부인"}, {"id": 1189, "day": "DAY 17", "topic": "인간관계", "kanji": "夫婦", "reading": "ふうふ", "meaning": "부부"}, {"id": 1190, "day": "DAY 17", "topic": "인간관계", "kanji": "孫", "reading": "まご", "meaning": "손자"}, {"id": 1191, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "めい", "meaning": "조카딸"}, {"id": 1192, "day": "DAY 17", "topic": "인간관계", "kanji": "親しい", "reading": "したしい", "meaning": "친하다, 가깝다"}, {"id": 1193, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "ばらばら", "meaning": "뿔뿔이 (관련어: ばらばらだ 제각기 다르다, 여기저기 흩어져 있다)"}, {"id": 1194, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "しゃべる", "meaning": "수다 떨다, 말하다"}, {"id": 1195, "day": "DAY 17", "topic": "인간관계", "kanji": "自慢", "reading": "じまん", "meaning": "자랑"}, {"id": 1196, "day": "DAY 17", "topic": "인간관계", "kanji": "友情", "reading": "ゆうじょう", "meaning": "우정"}, {"id": 1197, "day": "DAY 17", "topic": "인간관계", "kanji": "交際", "reading": "こうさい", "meaning": "교제"}, {"id": 1198, "day": "DAY 17", "topic": "인간관계", "kanji": "仲間", "reading": "なかま", "meaning": "동료, 친구"}, {"id": 1199, "day": "DAY 17", "topic": "인간관계", "kanji": "後輩", "reading": "こうはい", "meaning": "후배"}, {"id": 1200, "day": "DAY 17", "topic": "인간관계", "kanji": "同期", "reading": "どうき", "meaning": "동기(같은 연도에 입학·입사한 사람)"}, {"id": 1201, "day": "DAY 17", "topic": "인간관계", "kanji": "得る", "reading": "える", "meaning": "얻다"}, {"id": 1202, "day": "DAY 17", "topic": "인간관계", "kanji": "支える", "reading": "ささえる", "meaning": "지지하다, 버티다"}, {"id": 1203, "day": "DAY 17", "topic": "인간관계", "kanji": "信じる", "reading": "しんじる", "meaning": "믿다"}, {"id": 1204, "day": "DAY 17", "topic": "인간관계", "kanji": "結ぶ", "reading": "むすぶ", "meaning": "맺다, 묶다, 잇다"}, {"id": 1205, "day": "DAY 17", "topic": "인간관계", "kanji": "期待", "reading": "きたい", "meaning": "기대"}, {"id": 1206, "day": "DAY 17", "topic": "인간관계", "kanji": "頼る", "reading": "たよる", "meaning": "의지하다"}, {"id": 1207, "day": "DAY 17", "topic": "인간관계", "kanji": "事情", "reading": "じじょう", "meaning": "사정"}, {"id": 1208, "day": "DAY 17", "topic": "인간관계", "kanji": "お互いに", "reading": "おたがいに", "meaning": "서로"}, {"id": 1209, "day": "DAY 17", "topic": "인간관계", "kanji": "知り合う", "reading": "しりあう", "meaning": "알게 되다, 아는 사이가 되다 (관련어: 知り合い しりあい 아는 사람, 지인)"}, {"id": 1210, "day": "DAY 17", "topic": "인간관계", "kanji": "怒鳴る", "reading": "どなる", "meaning": "고함치다, 호통치다"}, {"id": 1211, "day": "DAY 17", "topic": "인간관계", "kanji": "個人", "reading": "こじん", "meaning": "개인"}, {"id": 1212, "day": "DAY 17", "topic": "인간관계", "kanji": "相手", "reading": "あいて", "meaning": "상대"}, {"id": 1213, "day": "DAY 17", "topic": "인간관계", "kanji": "他人", "reading": "たにん", "meaning": "타인"}, {"id": 1214, "day": "DAY 17", "topic": "인간관계", "kanji": "知人", "reading": "ちじん", "meaning": "지인"}, {"id": 1215, "day": "DAY 17", "topic": "인간관계", "kanji": "信用", "reading": "しんよう", "meaning": "신용"}, {"id": 1216, "day": "DAY 17", "topic": "인간관계", "kanji": "信頼", "reading": "しんらい", "meaning": "신뢰"}, {"id": 1217, "day": "DAY 17", "topic": "인간관계", "kanji": "深まる", "reading": "ふかまる", "meaning": "깊어지다"}, {"id": 1218, "day": "DAY 17", "topic": "인간관계", "kanji": "別れる", "reading": "わかれる", "meaning": "헤어지다 (관련어: 別れ わかれ 헤어짐, 이별)"}, {"id": 1219, "day": "DAY 17", "topic": "인간관계", "kanji": "申し訳ない", "reading": "もうしわけない", "meaning": "미안하다, 죄송하다"}, {"id": 1220, "day": "DAY 17", "topic": "인간관계", "kanji": "各自", "reading": "かくじ", "meaning": "각자"}, {"id": 1221, "day": "DAY 17", "topic": "인간관계", "kanji": "迷惑", "reading": "めいわく", "meaning": "민폐, 성가심 (관련어: 迷惑だ めいわくだ 민폐이다, 성가시다)"}, {"id": 1222, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おわびする", "meaning": "사과하다"}, {"id": 1223, "day": "DAY 17", "topic": "인간관계", "kanji": "-", "reading": "おじゃまする", "meaning": "방문하다, 실례하다"}, {"id": 1224, "day": "DAY 18", "topic": "일상생활", "kanji": "日常", "reading": "にちじょう", "meaning": "일상"}, {"id": 1225, "day": "DAY 18", "topic": "일상생활", "kanji": "暮らす", "reading": "くらす", "meaning": "살다, 생활하다 (관련어: 暮らし くらし 생활)"}, {"id": 1226, "day": "DAY 18", "topic": "일상생활", "kanji": "一人暮らし", "reading": "ひとりぐらし", "meaning": "혼자 삶, 독신 생활"}, {"id": 1227, "day": "DAY 18", "topic": "일상생활", "kanji": "普段", "reading": "ふだん", "meaning": "평소"}, {"id": 1228, "day": "DAY 18", "topic": "일상생활", "kanji": "常に", "reading": "つねに", "meaning": "항상"}, {"id": 1229, "day": "DAY 18", "topic": "일상생활", "kanji": "基本的だ", "reading": "きほんてきだ", "meaning": "기본적이다"}, {"id": 1230, "day": "DAY 18", "topic": "일상생활", "kanji": "偶然", "reading": "ぐうぜん", "meaning": "우연히, 우연"}, {"id": 1231, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっくり", "meaning": "몽땅, 그대로"}, {"id": 1232, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "うっかり", "meaning": "깜빡, 무심코"}, {"id": 1233, "day": "DAY 18", "topic": "일상생활", "kanji": "癖", "reading": "くせ", "meaning": "버릇, 습관"}, {"id": 1234, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "そっと", "meaning": "살짝"}, {"id": 1235, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "こっそり", "meaning": "살며시, 가만히, 몰래"}, {"id": 1236, "day": "DAY 18", "topic": "일상생활", "kanji": "睡眠", "reading": "すいみん", "meaning": "수면"}, {"id": 1237, "day": "DAY 18", "topic": "일상생활", "kanji": "映る", "reading": "うつる", "meaning": "비치다"}, {"id": 1238, "day": "DAY 18", "topic": "일상생활", "kanji": "見かける", "reading": "みかける", "meaning": "보다, 눈에 띄다, 언뜻 보다"}, {"id": 1239, "day": "DAY 18", "topic": "일상생활", "kanji": "済ます", "reading": "すます", "meaning": "끝내다, 마치다"}, {"id": 1240, "day": "DAY 18", "topic": "일상생활", "kanji": "郵便", "reading": "ゆうびん", "meaning": "우편"}, {"id": 1241, "day": "DAY 18", "topic": "일상생활", "kanji": "役立つ", "reading": "やくだつ", "meaning": "도움이 되다, 쓸모가 있다 (관련어: 役に立つ やくにたつ 도움이 되다)"}, {"id": 1242, "day": "DAY 18", "topic": "일상생활", "kanji": "助かる", "reading": "たすかる", "meaning": "도움이 되다, 살아나다"}, {"id": 1243, "day": "DAY 18", "topic": "일상생활", "kanji": "返納", "reading": "へんのう", "meaning": "반납(도로 돌려줌)"}, {"id": 1244, "day": "DAY 18", "topic": "일상생활", "kanji": "留守番電話", "reading": "るすばんでんわ", "meaning": "자동 응답기"}, {"id": 1245, "day": "DAY 18", "topic": "일상생활", "kanji": "放す", "reading": "はなす", "meaning": "놓다"}, {"id": 1246, "day": "DAY 18", "topic": "일상생활", "kanji": "騒がしい", "reading": "さわがしい", "meaning": "시끄럽다, 소란하다"}, {"id": 1247, "day": "DAY 18", "topic": "일상생활", "kanji": "会計", "reading": "かいけい", "meaning": "(대금) 계산"}, {"id": 1248, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "おごる", "meaning": "한턱내다"}, {"id": 1249, "day": "DAY 18", "topic": "일상생활", "kanji": "支払う", "reading": "しはらう", "meaning": "지불하다 (관련어: 支払い しはらい 지불)"}, {"id": 1250, "day": "DAY 18", "topic": "일상생활", "kanji": "稼ぐ", "reading": "かせぐ", "meaning": "벌다"}, {"id": 1251, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "ぶつける", "meaning": "부딪치다"}, {"id": 1252, "day": "DAY 18", "topic": "일상생활", "kanji": "転ぶ", "reading": "ころぶ", "meaning": "구르다, 넘어지다"}, {"id": 1253, "day": "DAY 18", "topic": "일상생활", "kanji": "困る", "reading": "こまる", "meaning": "곤란하다"}, {"id": 1254, "day": "DAY 18", "topic": "일상생활", "kanji": "割れる", "reading": "われる", "meaning": "갈라지다, 깨지다, 나누어지다"}, {"id": 1255, "day": "DAY 18", "topic": "일상생활", "kanji": "苦労", "reading": "くろう", "meaning": "고생"}, {"id": 1256, "day": "DAY 18", "topic": "일상생활", "kanji": "-", "reading": "やぶる", "meaning": "(약속 등을) 깨다, 찢다"}, {"id": 1257, "day": "DAY 18", "topic": "일상생활", "kanji": "切れる", "reading": "きれる", "meaning": "다 되다, 떨어지다"}, {"id": 1258, "day": "DAY 18", "topic": "일상생활", "kanji": "手に入る", "reading": "てにはいる", "meaning": "손에 들어오다, 가지다"}, {"id": 1259, "day": "DAY 18", "topic": "일상생활", "kanji": "横になる", "reading": "よこになる", "meaning": "눕다"}, {"id": 1260, "day": "DAY 18", "topic": "일상생활", "kanji": "お茶を入れる", "reading": "おちゃをいれる", "meaning": "차를 끓여 내다"}, {"id": 1261, "day": "DAY 18", "topic": "일상생활", "kanji": "お腹がすく", "reading": "おなかがすく", "meaning": "배가 고프다"}, {"id": 1262, "day": "DAY 18", "topic": "일상생활", "kanji": "気がつく", "reading": "きがつく", "meaning": "깨닫다, 알아차리다"}, {"id": 1263, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "最新", "reading": "さいしん", "meaning": "최신"}, {"id": 1264, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "新ただ", "reading": "あらただ", "meaning": "새롭다"}, {"id": 1265, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中古", "reading": "ちゅうこ", "meaning": "중고"}, {"id": 1266, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "商品", "reading": "しょうひん", "meaning": "상품"}, {"id": 1267, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "短い", "reading": "みじかい", "meaning": "짧다"}, {"id": 1268, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "厚い", "reading": "あつい", "meaning": "두껍다, 두텁다"}, {"id": 1269, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "底", "reading": "そこ", "meaning": "바닥, 속"}, {"id": 1270, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "中身", "reading": "なかみ", "meaning": "내용물, 알맹이, 속에 든 것"}, {"id": 1271, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大きさ", "reading": "おおきさ", "meaning": "크기"}, {"id": 1272, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "模様", "reading": "もよう", "meaning": "모양, 무늬"}, {"id": 1273, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "柄", "reading": "がら", "meaning": "무늬"}, {"id": 1274, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "緑", "reading": "みどり", "meaning": "초록, 녹색"}, {"id": 1275, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "銀色", "reading": "ぎんいろ", "meaning": "은색"}, {"id": 1276, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "材料", "reading": "ざいりょう", "meaning": "재료"}, {"id": 1277, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "原料", "reading": "げんりょう", "meaning": "원료"}, {"id": 1278, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "きつい", "meaning": "꼭 끼다, 심하다"}, {"id": 1279, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "ゆるい", "meaning": "헐렁하다, 완만하다"}, {"id": 1280, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "満足", "reading": "まんぞく", "meaning": "만족 (관련어: 満足だ まんぞくだ 만족하다)"}, {"id": 1281, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "実際", "reading": "じっさい", "meaning": "실제"}, {"id": 1282, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "種類", "reading": "しゅるい", "meaning": "종류"}, {"id": 1283, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "大量", "reading": "たいりょう", "meaning": "대량"}, {"id": 1284, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "多様だ", "reading": "たようだ", "meaning": "다양하다"}, {"id": 1285, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "上げる", "reading": "あげる", "meaning": "올리다"}, {"id": 1286, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "郵送", "reading": "ゆうそう", "meaning": "우송"}, {"id": 1287, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "配達", "reading": "はいたつ", "meaning": "배달"}, {"id": 1288, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "扱う", "reading": "あつかう", "meaning": "취급하다, 다루다"}, {"id": 1289, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "専用", "reading": "せんよう", "meaning": "전용"}, {"id": 1290, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "あらゆる", "meaning": "온갖, 모든"}, {"id": 1291, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "価格", "reading": "かかく", "meaning": "가격"}, {"id": 1292, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "割引", "reading": "わりびき", "meaning": "할인"}, {"id": 1293, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "決心", "reading": "けっしん", "meaning": "결심"}, {"id": 1294, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "交換", "reading": "こうかん", "meaning": "교환"}, {"id": 1295, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "かかる", "meaning": "(비용·시간 등이) 들다"}, {"id": 1296, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "発売", "reading": "はつばい", "meaning": "발매"}, {"id": 1297, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "販売", "reading": "はんばい", "meaning": "판매"}, {"id": 1298, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "売れる", "reading": "うれる", "meaning": "팔리다"}, {"id": 1299, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "払い戻す", "reading": "はらいもどす", "meaning": "환불하다"}, {"id": 1300, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "気に入る", "reading": "きにいる", "meaning": "마음에 들다"}, {"id": 1301, "day": "DAY 19", "topic": "제품·쇼핑", "kanji": "-", "reading": "めったにない", "meaning": "좀처럼 없다"}, {"id": 1302, "day": "DAY 20", "topic": "음식·요리", "kanji": "貝", "reading": "かい", "meaning": "조개"}, {"id": 1303, "day": "DAY 20", "topic": "음식·요리", "kanji": "豆", "reading": "まめ", "meaning": "콩"}, {"id": 1304, "day": "DAY 20", "topic": "음식·요리", "kanji": "油", "reading": "あぶら", "meaning": "기름"}, {"id": 1305, "day": "DAY 20", "topic": "음식·요리", "kanji": "米", "reading": "こめ", "meaning": "쌀"}, {"id": 1306, "day": "DAY 20", "topic": "음식·요리", "kanji": "塩", "reading": "しお", "meaning": "소금"}, {"id": 1307, "day": "DAY 20", "topic": "음식·요리", "kanji": "芋", "reading": "いも", "meaning": "고구마, 감자"}, {"id": 1308, "day": "DAY 20", "topic": "음식·요리", "kanji": "粉", "reading": "こな", "meaning": "가루, 분말"}, {"id": 1309, "day": "DAY 20", "topic": "음식·요리", "kanji": "皮", "reading": "かわ", "meaning": "껍질, 가죽"}, {"id": 1310, "day": "DAY 20", "topic": "음식·요리", "kanji": "団子", "reading": "だんご", "meaning": "당고(경단)"}, {"id": 1311, "day": "DAY 20", "topic": "음식·요리", "kanji": "緑茶", "reading": "りょくちゃ", "meaning": "녹차"}, {"id": 1312, "day": "DAY 20", "topic": "음식·요리", "kanji": "各地", "reading": "かくち", "meaning": "각지"}, {"id": 1313, "day": "DAY 20", "topic": "음식·요리", "kanji": "各国", "reading": "かっこく", "meaning": "각국"}, {"id": 1314, "day": "DAY 20", "topic": "음식·요리", "kanji": "嫌う", "reading": "きらう", "meaning": "싫어하다"}, {"id": 1315, "day": "DAY 20", "topic": "음식·요리", "kanji": "朝食", "reading": "ちょうしょく", "meaning": "아침 (식사)"}, {"id": 1316, "day": "DAY 20", "topic": "음식·요리", "kanji": "昼食", "reading": "ちゅうしょく", "meaning": "점심 (식사)"}, {"id": 1317, "day": "DAY 20", "topic": "음식·요리", "kanji": "小食", "reading": "しょうしょく", "meaning": "소식, 적게 먹는 것"}, {"id": 1318, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ずいぶん", "meaning": "대단히, 몹시"}, {"id": 1319, "day": "DAY 20", "topic": "음식·요리", "kanji": "割合", "reading": "わりあい", "meaning": "비율"}, {"id": 1320, "day": "DAY 20", "topic": "음식·요리", "kanji": "容器", "reading": "ようき", "meaning": "용기, 그릇"}, {"id": 1321, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "こぼす", "meaning": "엎지르다, 흘리다"}, {"id": 1322, "day": "DAY 20", "topic": "음식·요리", "kanji": "別々", "reading": "べつべつ", "meaning": "따로따로, 각각 (관련어: 別々だ べつべつだ 따로따로다, 서로 다르다)"}, {"id": 1323, "day": "DAY 20", "topic": "음식·요리", "kanji": "飲み物代", "reading": "のみものだい", "meaning": "음료값"}, {"id": 1324, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷める", "reading": "さめる", "meaning": "식다"}, {"id": 1325, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ぬるい", "meaning": "(액체가) 미지근하다"}, {"id": 1326, "day": "DAY 20", "topic": "음식·요리", "kanji": "残す", "reading": "のこす", "meaning": "남기다"}, {"id": 1327, "day": "DAY 20", "topic": "음식·요리", "kanji": "深刻だ", "reading": "しんこくだ", "meaning": "심각하다"}, {"id": 1328, "day": "DAY 20", "topic": "음식·요리", "kanji": "焼く", "reading": "やく", "meaning": "굽다, 태우다"}, {"id": 1329, "day": "DAY 20", "topic": "음식·요리", "kanji": "焦げる", "reading": "こげる", "meaning": "검게 타다, 그을리다, 눌다"}, {"id": 1330, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "かきまぜる", "meaning": "뒤섞다"}, {"id": 1331, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "しぼる", "meaning": "(쥐어)짜다, 좁히다"}, {"id": 1332, "day": "DAY 20", "topic": "음식·요리", "kanji": "温める/暖める", "reading": "あたためる", "meaning": "데우다"}, {"id": 1333, "day": "DAY 20", "topic": "음식·요리", "kanji": "剥く", "reading": "むく", "meaning": "(껍질을) 까다, 벗기다"}, {"id": 1334, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "ゆでる", "meaning": "삶다"}, {"id": 1335, "day": "DAY 20", "topic": "음식·요리", "kanji": "冷凍", "reading": "れいとう", "meaning": "냉동"}, {"id": 1336, "day": "DAY 20", "topic": "음식·요리", "kanji": "固い", "reading": "かたい", "meaning": "딱딱하다"}, {"id": 1337, "day": "DAY 20", "topic": "음식·요리", "kanji": "-", "reading": "たっぷり", "meaning": "듬뿍, 충분히"}, {"id": 1338, "day": "DAY 20", "topic": "음식·요리", "kanji": "分量", "reading": "ぶんりょう", "meaning": "분량"}, {"id": 1339, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間", "reading": "てま", "meaning": "(일하는 데 드는) 수고, 시간"}, {"id": 1340, "day": "DAY 20", "topic": "음식·요리", "kanji": "手間がかかる", "reading": "てまがかかる", "meaning": "손이 많이 가다"}, {"id": 1341, "day": "DAY 21", "topic": "식당", "kanji": "代表的だ", "reading": "だいひょうてきだ", "meaning": "대표적이다"}, {"id": 1342, "day": "DAY 21", "topic": "식당", "kanji": "正常", "reading": "せいじょう", "meaning": "정상(제대로인 상태) (관련어: 正常だ せいじょうだ 정상이다)"}, {"id": 1343, "day": "DAY 21", "topic": "식당", "kanji": "休日", "reading": "きゅうじつ", "meaning": "휴일"}, {"id": 1344, "day": "DAY 21", "topic": "식당", "kanji": "最終日", "reading": "さいしゅうび", "meaning": "마지막 날"}, {"id": 1345, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "うわさ", "meaning": "소문"}, {"id": 1346, "day": "DAY 21", "topic": "식당", "kanji": "実力", "reading": "じつりょく", "meaning": "실력"}, {"id": 1347, "day": "DAY 21", "topic": "식당", "kanji": "中華", "reading": "ちゅうか", "meaning": "중화"}, {"id": 1348, "day": "DAY 21", "topic": "식당", "kanji": "専門家", "reading": "せんもんか", "meaning": "전문가"}, {"id": 1349, "day": "DAY 21", "topic": "식당", "kanji": "看板", "reading": "かんばん", "meaning": "간판"}, {"id": 1350, "day": "DAY 21", "topic": "식당", "kanji": "慌ただしい", "reading": "あわただしい", "meaning": "분주하다, 바쁘다"}, {"id": 1351, "day": "DAY 21", "topic": "식당", "kanji": "色々だ", "reading": "いろいろだ", "meaning": "여러 가지다 (관련어: 色々 いろいろ 여러 가지)"}, {"id": 1352, "day": "DAY 21", "topic": "식당", "kanji": "全て", "reading": "すべて", "meaning": "모두, 모조리"}, {"id": 1353, "day": "DAY 21", "topic": "식당", "kanji": "主に", "reading": "おもに", "meaning": "주로"}, {"id": 1354, "day": "DAY 21", "topic": "식당", "kanji": "詳しい", "reading": "くわしい", "meaning": "상세하다, 정통하다"}, {"id": 1355, "day": "DAY 21", "topic": "식당", "kanji": "食べ放題", "reading": "たべほうだい", "meaning": "무제한으로 먹을 수 있음"}, {"id": 1356, "day": "DAY 21", "topic": "식당", "kanji": "-", "reading": "おしまい", "meaning": "끝"}, {"id": 1357, "day": "DAY 21", "topic": "식당", "kanji": "新鮮だ", "reading": "しんせんだ", "meaning": "신선하다 (관련어: 新鮮 しんせん 신선)"}, {"id": 1358, "day": "DAY 21", "topic": "식당", "kanji": "順番", "reading": "じゅんばん", "meaning": "순번, 차례"}, {"id": 1359, "day": "DAY 21", "topic": "식당", "kanji": "多少", "reading": "たしょう", "meaning": "다소"}, {"id": 1360, "day": "DAY 21", "topic": "식당", "kanji": "食器", "reading": "しょっき", "meaning": "식기"}, {"id": 1361, "day": "DAY 21", "topic": "식당", "kanji": "外食", "reading": "がいしょく", "meaning": "외식"}, {"id": 1362, "day": "DAY 21", "topic": "식당", "kanji": "持ち帰る", "reading": "もちかえる", "meaning": "테이크아웃하다, 가지고 돌아가다 (관련어: 持ち帰り もちかえり 테이크아웃, 포장 판매)"}, {"id": 1363, "day": "DAY 21", "topic": "식당", "kanji": "相当", "reading": "そうとう", "meaning": "상당히 (관련어: 相当だ そうとうだ 상당하다)"}, {"id": 1364, "day": "DAY 21", "topic": "식당", "kanji": "鍋料理", "reading": "なべりょうり", "meaning": "냄비 요리"}, {"id": 1365, "day": "DAY 21", "topic": "식당", "kanji": "味わう", "reading": "あじわう", "meaning": "맛보다, 감상하다"}, {"id": 1366, "day": "DAY 21", "topic": "식당", "kanji": "盛んだ", "reading": "さかんだ", "meaning": "활발하다, 번성하다"}, {"id": 1367, "day": "DAY 21", "topic": "식당", "kanji": "商売", "reading": "しょうばい", "meaning": "장사"}, {"id": 1368, "day": "DAY 21", "topic": "식당", "kanji": "相変わらず", "reading": "あいかわらず", "meaning": "변함없이, 여전히"}, {"id": 1369, "day": "DAY 21", "topic": "식당", "kanji": "問い合わせる", "reading": "といあわせる", "meaning": "문의하다 (관련어: 問い合わせ といあわせ 문의)"}, {"id": 1370, "day": "DAY 21", "topic": "식당", "kanji": "提供", "reading": "ていきょう", "meaning": "제공"}, {"id": 1371, "day": "DAY 21", "topic": "식당", "kanji": "駅前", "reading": "えきまえ", "meaning": "역 앞"}, {"id": 1372, "day": "DAY 21", "topic": "식당", "kanji": "売り上げ", "reading": "うりあげ", "meaning": "매상, 매출"}, {"id": 1373, "day": "DAY 21", "topic": "식당", "kanji": "過去", "reading": "かこ", "meaning": "과거"}, {"id": 1374, "day": "DAY 21", "topic": "식당", "kanji": "清潔だ", "reading": "せいけつだ", "meaning": "청결하다 (관련어: 清潔 せいけつ 청결)"}, {"id": 1375, "day": "DAY 21", "topic": "식당", "kanji": "一般化", "reading": "いっぱんか", "meaning": "일반화"}, {"id": 1376, "day": "DAY 21", "topic": "식당", "kanji": "雇う", "reading": "やとう", "meaning": "고용하다"}, {"id": 1377, "day": "DAY 21", "topic": "식당", "kanji": "勧める", "reading": "すすめる", "meaning": "권하다"}, {"id": 1378, "day": "DAY 21", "topic": "식당", "kanji": "拡張", "reading": "かくちょう", "meaning": "확장"}, {"id": 1379, "day": "DAY 21", "topic": "식당", "kanji": "改造", "reading": "かいぞう", "meaning": "개조"}, {"id": 1380, "day": "DAY 22", "topic": "안내·홍보", "kanji": "宣伝", "reading": "せんでん", "meaning": "선전"}, {"id": 1381, "day": "DAY 22", "topic": "안내·홍보", "kanji": "広告", "reading": "こうこく", "meaning": "광고"}, {"id": 1382, "day": "DAY 22", "topic": "안내·홍보", "kanji": "大会", "reading": "たいかい", "meaning": "대회"}, {"id": 1383, "day": "DAY 22", "topic": "안내·홍보", "kanji": "行事", "reading": "ぎょうじ", "meaning": "행사"}, {"id": 1384, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定期的だ", "reading": "ていきてきだ", "meaning": "정기적이다"}, {"id": 1385, "day": "DAY 22", "topic": "안내·홍보", "kanji": "禁止", "reading": "きんし", "meaning": "금지"}, {"id": 1386, "day": "DAY 22", "topic": "안내·홍보", "kanji": "追加", "reading": "ついか", "meaning": "추가"}, {"id": 1387, "day": "DAY 22", "topic": "안내·홍보", "kanji": "位置", "reading": "いち", "meaning": "위치"}, {"id": 1388, "day": "DAY 22", "topic": "안내·홍보", "kanji": "情報", "reading": "じょうほう", "meaning": "정보"}, {"id": 1389, "day": "DAY 22", "topic": "안내·홍보", "kanji": "日時", "reading": "にちじ", "meaning": "일시"}, {"id": 1390, "day": "DAY 22", "topic": "안내·홍보", "kanji": "人数", "reading": "にんずう", "meaning": "인원수"}, {"id": 1391, "day": "DAY 22", "topic": "안내·홍보", "kanji": "定員", "reading": "ていいん", "meaning": "정원, 정해진 인원"}, {"id": 1392, "day": "DAY 22", "topic": "안내·홍보", "kanji": "身分証明書 / 身分証", "reading": "みぶんしょうめいしょ / みぶんしょう", "meaning": "신분증"}, {"id": 1393, "day": "DAY 22", "topic": "안내·홍보", "kanji": "具体的だ", "reading": "ぐたいてきだ", "meaning": "구체적이다"}, {"id": 1394, "day": "DAY 22", "topic": "안내·홍보", "kanji": "詳細", "reading": "しょうさい", "meaning": "자세한 내용, 상세"}, {"id": 1395, "day": "DAY 22", "topic": "안내·홍보", "kanji": "各日", "reading": "かくじつ", "meaning": "각각의 날짜"}, {"id": 1396, "day": "DAY 22", "topic": "안내·홍보", "kanji": "下記", "reading": "かき", "meaning": "하기, 아래의 내용"}, {"id": 1397, "day": "DAY 22", "topic": "안내·홍보", "kanji": "事項", "reading": "じこう", "meaning": "사항"}, {"id": 1398, "day": "DAY 22", "topic": "안내·홍보", "kanji": "除く", "reading": "のぞく", "meaning": "제외하다, 제거하다"}, {"id": 1399, "day": "DAY 22", "topic": "안내·홍보", "kanji": "含む", "reading": "ふくむ", "meaning": "포함하다"}, {"id": 1400, "day": "DAY 22", "topic": "안내·홍보", "kanji": "知らせる", "reading": "しらせる", "meaning": "알리다 (관련어: 知らせ しらせ 통지, 안내, 소식)"}, {"id": 1401, "day": "DAY 22", "topic": "안내·홍보", "kanji": "参加", "reading": "さんか", "meaning": "참가 (관련어: 参加費 さんかひ 참가비)"}, {"id": 1402, "day": "DAY 22", "topic": "안내·홍보", "kanji": "係員", "reading": "かかりいん", "meaning": "담당자"}, {"id": 1403, "day": "DAY 22", "topic": "안내·홍보", "kanji": "受け持ち", "reading": "うけもち", "meaning": "담당, 담당자"}, {"id": 1404, "day": "DAY 22", "topic": "안내·홍보", "kanji": "実施", "reading": "じっし", "meaning": "실시"}, {"id": 1405, "day": "DAY 22", "topic": "안내·홍보", "kanji": "配る", "reading": "くばる", "meaning": "나누어 주다"}, {"id": 1406, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申請", "reading": "しんせい", "meaning": "신청"}, {"id": 1407, "day": "DAY 22", "topic": "안내·홍보", "kanji": "授業料", "reading": "じゅぎょうりょう", "meaning": "수업료"}, {"id": 1408, "day": "DAY 22", "topic": "안내·홍보", "kanji": "終了", "reading": "しゅうりょう", "meaning": "종료"}, {"id": 1409, "day": "DAY 22", "topic": "안내·홍보", "kanji": "材料費", "reading": "ざいりょうひ", "meaning": "재료비"}, {"id": 1410, "day": "DAY 22", "topic": "안내·홍보", "kanji": "持参", "reading": "じさん", "meaning": "지참"}, {"id": 1411, "day": "DAY 22", "topic": "안내·홍보", "kanji": "待ち合わせる", "reading": "まちあわせる", "meaning": "(사전에 시간과 장소를 정해서) 만나다, 만나기로 하다 (관련어: 待ち合わせ まちあわせ 만나기로 함)"}, {"id": 1412, "day": "DAY 22", "topic": "안내·홍보", "kanji": "締め切り", "reading": "しめきり", "meaning": "마감"}, {"id": 1413, "day": "DAY 22", "topic": "안내·홍보", "kanji": "招待状", "reading": "しょうたいじょう", "meaning": "초대장"}, {"id": 1414, "day": "DAY 22", "topic": "안내·홍보", "kanji": "歓迎会", "reading": "かんげいかい", "meaning": "환영회"}, {"id": 1415, "day": "DAY 22", "topic": "안내·홍보", "kanji": "申込書 / 申し込み書", "reading": "もうしこみしょ", "meaning": "신청서"}, {"id": 1416, "day": "DAY 22", "topic": "안내·홍보", "kanji": "記入", "reading": "きにゅう", "meaning": "기입"}, {"id": 1417, "day": "DAY 22", "topic": "안내·홍보", "kanji": "前もって", "reading": "まえもって", "meaning": "사전에, 미리"}, {"id": 1418, "day": "DAY 22", "topic": "안내·홍보", "kanji": "別に", "reading": "べつに", "meaning": "특별히, 별도로"}, {"id": 1419, "day": "DAY 23", "topic": "날씨", "kanji": "暖かい", "reading": "あたたかい", "meaning": "따뜻하다, (분위기가) 온화하다"}, {"id": 1420, "day": "DAY 23", "topic": "날씨", "kanji": "温暖だ", "reading": "おんだんだ", "meaning": "온난하다"}, {"id": 1421, "day": "DAY 23", "topic": "날씨", "kanji": "気温", "reading": "きおん", "meaning": "기온"}, {"id": 1422, "day": "DAY 23", "topic": "날씨", "kanji": "温度", "reading": "おんど", "meaning": "온도"}, {"id": 1423, "day": "DAY 23", "topic": "날씨", "kanji": "低下", "reading": "ていか", "meaning": "저하"}, {"id": 1424, "day": "DAY 23", "topic": "날씨", "kanji": "低い", "reading": "ひくい", "meaning": "낮다"}, {"id": 1425, "day": "DAY 23", "topic": "날씨", "kanji": "最高", "reading": "さいこう", "meaning": "최고"}, {"id": 1426, "day": "DAY 23", "topic": "날씨", "kanji": "平均", "reading": "へいきん", "meaning": "평균"}, {"id": 1427, "day": "DAY 23", "topic": "날씨", "kanji": "平均的だ", "reading": "へいきんてきだ", "meaning": "평균적이다"}, {"id": 1428, "day": "DAY 23", "topic": "날씨", "kanji": "四季", "reading": "しき", "meaning": "사계절, 사계"}, {"id": 1429, "day": "DAY 23", "topic": "날씨", "kanji": "普通", "reading": "ふつう", "meaning": "보통, 대개"}, {"id": 1430, "day": "DAY 23", "topic": "날씨", "kanji": "波", "reading": "なみ", "meaning": "파도"}, {"id": 1431, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ますます", "meaning": "점점"}, {"id": 1432, "day": "DAY 23", "topic": "날씨", "kanji": "突然", "reading": "とつぜん", "meaning": "돌연, 갑자기"}, {"id": 1433, "day": "DAY 23", "topic": "날씨", "kanji": "急だ", "reading": "きゅうだ", "meaning": "갑작스럽다, 위급하다 (관련어: 急に きゅうに 갑자기, 급히)"}, {"id": 1434, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ちょっと", "meaning": "조금"}, {"id": 1435, "day": "DAY 23", "topic": "날씨", "kanji": "次第に", "reading": "しだいに", "meaning": "점점, 차츰"}, {"id": 1436, "day": "DAY 23", "topic": "날씨", "kanji": "前後", "reading": "ぜんご", "meaning": "전후, 앞뒤"}, {"id": 1437, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "そろそろ", "meaning": "슬슬, 이제"}, {"id": 1438, "day": "DAY 23", "topic": "날씨", "kanji": "長時間", "reading": "ちょうじかん", "meaning": "장시간"}, {"id": 1439, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "たぶん", "meaning": "아마"}, {"id": 1440, "day": "DAY 23", "topic": "날씨", "kanji": "眩しい", "reading": "まぶしい", "meaning": "눈부시다"}, {"id": 1441, "day": "DAY 23", "topic": "날씨", "kanji": "輝く", "reading": "かがやく", "meaning": "눈부시게 빛나다, 반짝이다"}, {"id": 1442, "day": "DAY 23", "topic": "날씨", "kanji": "-", "reading": "ぴかぴか", "meaning": "반짝반짝 (관련어: ぴかぴかだ 반짝반짝하다)"}, {"id": 1443, "day": "DAY 23", "topic": "날씨", "kanji": "影響", "reading": "えいきょう", "meaning": "영향"}, {"id": 1444, "day": "DAY 23", "topic": "날씨", "kanji": "体調", "reading": "たいちょう", "meaning": "몸 상태"}, {"id": 1445, "day": "DAY 23", "topic": "날씨", "kanji": "爽やかだ", "reading": "さわやかだ", "meaning": "상쾌하다"}, {"id": 1446, "day": "DAY 23", "topic": "날씨", "kanji": "日当たり", "reading": "ひあたり", "meaning": "볕이 듦, 양지"}, {"id": 1447, "day": "DAY 23", "topic": "날씨", "kanji": "溶ける", "reading": "とける", "meaning": "녹다"}, {"id": 1448, "day": "DAY 23", "topic": "날씨", "kanji": "多量", "reading": "たりょう", "meaning": "다량"}, {"id": 1449, "day": "DAY 23", "topic": "날씨", "kanji": "観察", "reading": "かんさつ", "meaning": "관찰"}, {"id": 1450, "day": "DAY 23", "topic": "날씨", "kanji": "観測", "reading": "かんそく", "meaning": "관측"}, {"id": 1451, "day": "DAY 23", "topic": "날씨", "kanji": "予測", "reading": "よそく", "meaning": "예측"}, {"id": 1452, "day": "DAY 23", "topic": "날씨", "kanji": "乾燥", "reading": "かんそう", "meaning": "건조"}, {"id": 1453, "day": "DAY 23", "topic": "날씨", "kanji": "接近", "reading": "せっきん", "meaning": "접근"}, {"id": 1454, "day": "DAY 23", "topic": "날씨", "kanji": "湿気", "reading": "しっけ", "meaning": "습기"}, {"id": 1455, "day": "DAY 23", "topic": "날씨", "kanji": "真っ白だ", "reading": "まっしろだ", "meaning": "새하얗다 (관련어: 真っ白 まっしろ 새하얌)"}, {"id": 1456, "day": "DAY 23", "topic": "날씨", "kanji": "霧", "reading": "きり", "meaning": "안개"}, {"id": 1457, "day": "DAY 23", "topic": "날씨", "kanji": "現象", "reading": "げんしょう", "meaning": "현상"}];
 
       const STORAGE_KEY = 'hackers_jlpt_n5n3_mobile_v2';
+      const WORDS_CACHE_KEY = 'hackers_jlpt_n5n3_words_cache_v1';
       const IDB_NAME = 'hackers_jlpt_mobile_db';
       const IDB_STORE = 'app_state';
       const IDB_KEY = 'saved_v2';
 
-      const VALID_CHAPTER_KEYS = new Set([
-        'ALL', 'DAY 16', 'DAY 17', 'DAY 18', 'DAY 19',
-        'DAY 20', 'DAY 21', 'DAY 22', 'DAY 23', 'FAV'
-      ]);
       const VALID_INTERVALS = new Set([0.7, 1]);
       const VALID_REPEAT_COUNTS = new Set([1, 2, 3]);
+
+      let WORDS = FALLBACK_WORDS.slice();
+      let WORD_MAP = new Map(WORDS.map(w => [w.id, w]));
 
       const state = {
         activeTab: 'study',
@@ -921,6 +938,8 @@
       let cachedJaVoice = null;
 
       const els = {
+        syncBadge: document.getElementById('syncBadge'),
+        syncRefreshBtn: document.getElementById('syncRefreshBtn'),
         soundTestBtn: document.getElementById('soundTestBtn'),
         tabStudy: document.getElementById('tabStudy'),
         tabList: document.getElementById('tabList'),
@@ -959,7 +978,14 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           els.toast.classList.remove('show');
-        }, 2100);
+        }, 2300);
+      }
+
+      function setSyncBadge(mode, text) {
+        els.syncBadge.classList.remove('live', 'warn');
+        if (mode === 'live') els.syncBadge.classList.add('live');
+        if (mode === 'warn') els.syncBadge.classList.add('warn');
+        els.syncBadge.textContent = text;
       }
 
       function shuffleArray(arr) {
@@ -971,6 +997,266 @@
           copy[j] = tmp;
         }
         return copy;
+      }
+
+      /* ---------------- Dynamic Chapters & Dataset Management ---------------- */
+      function buildDynamicChapters() {
+        const dayOrder = [];
+        const dayMap = new Map();
+
+        for (const w of WORDS) {
+          const d = String(w.day || '').trim() || '기타';
+          if (!dayMap.has(d)) {
+            dayOrder.push(d);
+            dayMap.set(d, { count: 0, topics: [] });
+          }
+          const info = dayMap.get(d);
+          info.count += 1;
+          const t = String(w.topic || '').trim();
+          if (t && !info.topics.includes(t)) {
+            info.topics.push(t);
+          }
+        }
+
+        const list = [{ key: 'ALL', label: `전체 (${WORDS.length}단어)` }];
+        for (const d of dayOrder) {
+          const info = dayMap.get(d);
+          const topicStr = info.topics.length > 0 ? ` · ${info.topics.join(', ')}` : '';
+          list.push({
+            key: d,
+            label: `${d}${topicStr} (${info.count})`
+          });
+        }
+        return list;
+      }
+
+      function isValidChapterKey(key) {
+        if (key === 'ALL' || key === 'FAV') return true;
+        return WORDS.some(w => w.day === key);
+      }
+
+      function setDataset(newWords, shouldCache) {
+        const valid = [];
+        const seenIds = new Set();
+        for (let i = 0; i < newWords.length; i++) {
+          const raw = newWords[i];
+          if (!raw || typeof raw !== 'object') continue;
+          const reading = String(raw.reading || '').trim();
+          const meaning = String(raw.meaning || '').trim();
+          if (!reading && !meaning) continue;
+          let id = Number(raw.id);
+          if (!Number.isFinite(id) || id <= 0 || seenIds.has(id)) {
+            id = 10000 + i;
+          }
+          seenIds.add(id);
+          valid.push({
+            id: id,
+            day: String(raw.day || '기타').trim(),
+            topic: String(raw.topic || '').trim(),
+            kanji: String(raw.kanji || '-').trim() || '-',
+            reading: reading,
+            meaning: meaning
+          });
+        }
+        if (valid.length === 0) return false;
+        WORDS = valid;
+        WORD_MAP = new Map(WORDS.map(w => [w.id, w]));
+        if (shouldCache) {
+          try {
+            localStorage.setItem(WORDS_CACHE_KEY, JSON.stringify(WORDS));
+          } catch (_) {}
+        }
+        return true;
+      }
+
+      function loadCachedWords() {
+        try {
+          const str = localStorage.getItem(WORDS_CACHE_KEY);
+          if (!str) return false;
+          const parsed = JSON.parse(str);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return setDataset(parsed, false);
+          }
+        } catch (_) {}
+        return false;
+      }
+
+      /* ---------------- Google Sheets Fetch & Parse ---------------- */
+      function parseGvizResponse(text) {
+        const startIdx = text.indexOf('{');
+        const endIdx = text.lastIndexOf('}');
+        if (startIdx < 0 || endIdx <= startIdx) throw new Error('Invalid gviz format');
+        const obj = JSON.parse(text.slice(startIdx, endIdx + 1));
+        if (obj.status === 'error') throw new Error('Sheet access denied or not published');
+        const table = obj.table;
+        if (!table || !Array.isArray(table.rows)) throw new Error('No table rows');
+
+        const cols = (table.cols || []).map(c => String(c.label || c.id || '').trim().toLowerCase());
+        let rows = table.rows.map(r => (r.c || []).map(cell => (cell && cell.v != null ? String(cell.v).trim() : '')));
+
+        // Detect whether headers are in cols or in the first data row
+        let colIdx = {
+          id: cols.indexOf('id'),
+          day: cols.indexOf('day'),
+          topic: cols.indexOf('topic'),
+          kanji: cols.indexOf('kanji'),
+          reading: cols.indexOf('reading'),
+          meaning: cols.indexOf('meaning')
+        };
+
+        if (colIdx.reading < 0 && rows.length > 0) {
+          const firstRowLower = rows[0].map(v => v.toLowerCase());
+          if (firstRowLower.includes('reading') || firstRowLower.includes('meaning')) {
+            colIdx = {
+              id: firstRowLower.indexOf('id'),
+              day: firstRowLower.indexOf('day'),
+              topic: firstRowLower.indexOf('topic'),
+              kanji: firstRowLower.indexOf('kanji'),
+              reading: firstRowLower.indexOf('reading'),
+              meaning: firstRowLower.indexOf('meaning')
+            };
+            rows = rows.slice(1);
+          } else {
+            colIdx = { id: 0, day: 1, topic: 2, kanji: 3, reading: 4, meaning: 5 };
+          }
+        }
+
+        const parsed = [];
+        for (let i = 0; i < rows.length; i++) {
+          const r = rows[i];
+          const reading = colIdx.reading >= 0 ? (r[colIdx.reading] || '') : '';
+          const meaning = colIdx.meaning >= 0 ? (r[colIdx.meaning] || '') : '';
+          if (!reading && !meaning) continue;
+          const idVal = colIdx.id >= 0 ? Number(r[colIdx.id]) : (1146 + i);
+          parsed.push({
+            id: Number.isFinite(idVal) && idVal > 0 ? idVal : (1146 + i),
+            day: colIdx.day >= 0 && r[colIdx.day] ? r[colIdx.day] : 'DAY 16',
+            topic: colIdx.topic >= 0 ? (r[colIdx.topic] || '') : '',
+            kanji: colIdx.kanji >= 0 && r[colIdx.kanji] ? r[colIdx.kanji] : '-',
+            reading: reading,
+            meaning: meaning
+          });
+        }
+        return parsed;
+      }
+
+      function parseCsvText(csvText) {
+        const lines = [];
+        let cur = '';
+        let row = [];
+        let inQuotes = false;
+        for (let i = 0; i < csvText.length; i++) {
+          const ch = csvText[i];
+          if (inQuotes) {
+            if (ch === '"' && csvText[i + 1] === '"') {
+              cur += '"';
+              i += 1;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              cur += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === ',') {
+              row.push(cur.trim());
+              cur = '';
+            } else if (ch === '\n') {
+              row.push(cur.trim());
+              lines.push(row);
+              row = [];
+              cur = '';
+            } else if (ch !== '\r') {
+              cur += ch;
+            }
+          }
+        }
+        if (cur.length > 0 || row.length > 0) {
+          row.push(cur.trim());
+          lines.push(row);
+        }
+        if (lines.length < 2) throw new Error('Empty CSV');
+
+        const header = lines[0].map(h => h.toLowerCase());
+        const idx = {
+          id: header.indexOf('id'),
+          day: header.indexOf('day'),
+          topic: header.indexOf('topic'),
+          kanji: header.indexOf('kanji'),
+          reading: header.indexOf('reading'),
+          meaning: header.indexOf('meaning')
+        };
+        const startRow = idx.reading >= 0 ? 1 : 0;
+        if (idx.reading < 0) {
+          idx.id = 0; idx.day = 1; idx.topic = 2; idx.kanji = 3; idx.reading = 4; idx.meaning = 5;
+        }
+
+        const out = [];
+        for (let i = startRow; i < lines.length; i++) {
+          const r = lines[i];
+          const reading = r[idx.reading] || '';
+          const meaning = r[idx.meaning] || '';
+          if (!reading && !meaning) continue;
+          const idVal = Number(r[idx.id]);
+          out.push({
+            id: Number.isFinite(idVal) && idVal > 0 ? idVal : (1146 + i),
+            day: r[idx.day] || 'DAY 16',
+            topic: r[idx.topic] || '',
+            kanji: r[idx.kanji] || '-',
+            reading: reading,
+            meaning: meaning
+          });
+        }
+        return out;
+      }
+
+      async function fetchWordsFromGoogleSheet(isManual) {
+        setSyncBadge('', '시트 동기화 중...');
+        const cacheBuster = `&_t=${Date.now()}`;
+        try {
+          let fetchedWords = null;
+          try {
+            const res = await fetch(SHEET_GVIZ_URL + cacheBuster, { cache: 'no-store' });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const text = await res.text();
+            fetchedWords = parseGvizResponse(text);
+          } catch (_) {
+            const resCsv = await fetch(SHEET_CSV_URL + cacheBuster, { cache: 'no-store' });
+            if (!resCsv.ok) throw new Error(`CSV HTTP ${resCsv.status}`);
+            const csvText = await resCsv.text();
+            fetchedWords = parseCsvText(csvText);
+          }
+
+          if (!fetchedWords || fetchedWords.length === 0) {
+            throw new Error('No valid words found in sheet');
+          }
+
+          const prevCount = WORDS.length;
+          const currentWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+          setDataset(fetchedWords, true);
+
+          if (!isValidChapterKey(state.chapter)) {
+            state.chapter = 'ALL';
+          }
+          buildDeck(currentWordId);
+          renderAll();
+          setSyncBadge('live', `시트 연동 (${WORDS.length})`);
+
+          if (isManual) {
+            const diff = WORDS.length - prevCount;
+            if (diff > 0) {
+              showToast(`새 단어 ${diff}개 반영 완료! (총 ${WORDS.length}단어)`);
+            } else {
+              showToast(`구글 시트 동기화 완료 (총 ${WORDS.length}단어)`);
+            }
+          }
+        } catch (err) {
+          setSyncBadge('warn', `오프라인 (${WORDS.length})`);
+          if (isManual) {
+            showToast('시트 불러오기 실패 · 시트 공유(링크 있는 사용자 보기) 설정을 확인해 주세요');
+          }
+        }
       }
 
       /* ---------------- Persistence (localStorage + IndexedDB) ---------------- */
@@ -994,17 +1280,17 @@
       function sanitizeSavedState(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const clean = {};
-        clean.chapter = VALID_CHAPTER_KEYS.has(raw.chapter) ? raw.chapter : 'ALL';
+        clean.chapter = typeof raw.chapter === 'string' && raw.chapter ? raw.chapter : 'ALL';
 
         clean.favorites = Array.isArray(raw.favorites)
-          ? Array.from(new Set(raw.favorites.map(Number).filter(id => WORD_MAP.has(id))))
+          ? Array.from(new Set(raw.favorites.map(Number).filter(id => Number.isFinite(id) && id > 0)))
           : [];
 
         clean.chapterPos = {};
         if (raw.chapterPos && typeof raw.chapterPos === 'object') {
           for (const k of Object.keys(raw.chapterPos)) {
             const id = Number(raw.chapterPos[k]);
-            if (VALID_CHAPTER_KEYS.has(k) && WORD_MAP.has(id)) {
+            if (Number.isFinite(id) && id > 0) {
               clean.chapterPos[k] = id;
             }
           }
@@ -1013,8 +1299,8 @@
         clean.chapterOrder = {};
         if (raw.chapterOrder && typeof raw.chapterOrder === 'object') {
           for (const k of Object.keys(raw.chapterOrder)) {
-            if (VALID_CHAPTER_KEYS.has(k) && Array.isArray(raw.chapterOrder[k])) {
-              const validIds = raw.chapterOrder[k].map(Number).filter(id => WORD_MAP.has(id));
+            if (Array.isArray(raw.chapterOrder[k])) {
+              const validIds = raw.chapterOrder[k].map(Number).filter(id => Number.isFinite(id) && id > 0);
               if (validIds.length > 0) {
                 clean.chapterOrder[k] = Array.from(new Set(validIds));
               }
@@ -1096,7 +1382,7 @@
 
       function applySavedState(clean) {
         if (!clean) return;
-        state.chapter = clean.chapter;
+        state.chapter = isValidChapterKey(clean.chapter) ? clean.chapter : 'ALL';
         state.chapterPos = clean.chapterPos;
         state.chapterOrder = clean.chapterOrder;
         state.favorites = clean.favorites;
@@ -1173,7 +1459,7 @@
         }
       }
 
-      /* ---------------- Audio & Speech (Mobile Web Speech API) ---------------- */
+      /* ---------------- Audio & Speech (Mobile & PC Web Speech API) ---------------- */
       function unlockAudioSync() {
         try {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -1319,7 +1605,6 @@
 
             activeUtterance = utter;
 
-            // Watchdog in case mobile browser misses onend event
             const estMs = Math.max(2600, Math.min(7500, cleanText.length * 420 + 1800));
             watchdogTimer = setTimeout(finishOnce, estMs);
 
@@ -1430,10 +1715,11 @@
 
       /* ---------------- Render Functions ---------------- */
       function renderChapterDropdown() {
-        const favCount = state.favorites.length;
+        const chapters = buildDynamicChapters();
+        const favCount = state.favorites.filter(id => WORD_MAP.has(id)).length;
         const frag = document.createDocumentFragment();
 
-        for (const ch of CHAPTERS) {
+        for (const ch of chapters) {
           const opt = document.createElement('option');
           opt.value = ch.key;
           opt.textContent = ch.label;
@@ -1447,6 +1733,9 @@
 
         els.chapterSelect.innerHTML = '';
         els.chapterSelect.appendChild(frag);
+        if (!isValidChapterKey(state.chapter)) {
+          state.chapter = 'ALL';
+        }
         els.chapterSelect.value = state.chapter;
       }
 
@@ -1655,6 +1944,11 @@
       }
 
       /* ---------------- Event Listeners ---------------- */
+      els.syncRefreshBtn.addEventListener('click', () => {
+        userInteracted = true;
+        fetchWordsFromGoogleSheet(true);
+      });
+
       els.soundTestBtn.addEventListener('click', () => {
         userInteracted = true;
         playTestBeep();
@@ -1680,7 +1974,7 @@
         if (currentDeck[currentIndex]) {
           state.chapterPos[state.chapter] = currentDeck[currentIndex].id;
         }
-        state.chapter = VALID_CHAPTER_KEYS.has(nextChapter) ? nextChapter : 'ALL';
+        state.chapter = isValidChapterKey(nextChapter) ? nextChapter : 'ALL';
         const wasPlaying = state.isPlaying;
         if (wasPlaying) stopPlayback();
         buildDeck();
@@ -1851,7 +2145,6 @@
         }
       });
 
-      // Save reliably on hide/unload and re-acquire Wake Lock when returning
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           saveState();
@@ -1863,7 +2156,6 @@
       window.addEventListener('pagehide', saveState);
       window.addEventListener('beforeunload', saveState);
 
-      // Keyboard navigation support (PC convenience)
       document.addEventListener('keydown', (e) => {
         if (state.activeTab !== 'study') return;
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
@@ -1880,11 +2172,14 @@
       });
 
       /* ---------------- Init ---------------- */
+      loadCachedWords();
       const syncSavedAt = loadSyncState();
       buildDeck();
       renderAll();
 
-      // Async IndexedDB fallback if localStorage was empty or older
+      // Fetch latest words from Google Sheets automatically on load
+      fetchWordsFromGoogleSheet(false);
+
       loadFromIDB().then(raw => {
         if (userInteracted || !raw) return;
         const clean = sanitizeSavedState(raw);
