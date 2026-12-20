@@ -36,6 +36,7 @@
       --radius-lg: 20px;
       --radius-md: 12px;
       --radius-sm: 10px;
+      --font-jp: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -283,7 +284,7 @@
       -webkit-user-select: none;
     }
 
-    /* Touch Zones Left 30% / Right 30% */
+    /* Touch Zones Left 30% / Right 30% (No swipe handlers) */
     .nav-zone {
       position: absolute;
       top: 0;
@@ -321,7 +322,7 @@
       pointer-events: none;
     }
 
-    /* Card Top Bar */
+    /* Card Top Bar (Single row: progress + reset on left, unified star button on right) */
     .card-top {
       position: relative;
       z-index: 20;
@@ -345,14 +346,14 @@
       font-weight: 800;
       color: var(--primary);
       background: var(--primary-soft);
-      padding: 5px 10px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
 
     .icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -370,48 +371,51 @@
       background: var(--surface-soft);
     }
 
-    /* 3-Level Star Controls (1.5x enlarged touch area) */
-    .star-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      pointer-events: auto;
-    }
-
-    .star-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: #cbd5e1;
+    /* Unified 1-Chunk Star Cycle Button (Right-to-Left Fill, 1.5x Enlarged Touch Area) */
+    .star-pill-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      line-height: 1;
+      gap: 4px;
+      min-width: 122px;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      user-select: none;
+      transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .star-btn:active {
-      transform: scale(0.91);
+    .star-pill-btn:active {
+      transform: scale(0.94);
     }
 
-    .star-btn.on {
-      color: var(--amber);
+    .star-pill-btn.active {
       background: var(--amber-soft);
       border-color: var(--amber-border);
-      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.18);
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.18);
     }
 
-    .star-btn.off {
-      color: #94a3b8;
-      background: var(--surface-soft);
-      border-color: var(--border);
+    .star-pill-btn.list-size {
+      min-width: 126px;
+      height: 50px;
+      padding: 0 16px;
     }
 
-    /* Card Center Word (1.5x enlarged Japanese & Korean meaning) */
+    .star-glyph {
+      font-size: 26px;
+      line-height: 1;
+      color: #cbd5e1;
+      transition: color 0.12s ease;
+    }
+
+    .star-glyph.on {
+      color: var(--amber);
+    }
+
+    /* Card Center Word (1.5x enlarged Japanese & Korean meaning, crisp weight 500 for JP) */
     .card-center {
       position: relative;
       z-index: 5;
@@ -427,8 +431,9 @@
     }
 
     .word-reading {
+      font-family: var(--font-jp);
       font-size: clamp(22px, 5.6vw, 27px);
-      font-weight: 700;
+      font-weight: 500;
       color: var(--primary);
       min-height: 32px;
       letter-spacing: 0.02em;
@@ -442,12 +447,13 @@
     }
 
     .word-main {
+      font-family: var(--font-jp);
       font-size: clamp(45px, 13.5vw, 69px);
-      font-weight: 800;
+      font-weight: 500;
       color: var(--text);
-      line-height: 1.18;
+      line-height: 1.2;
       word-break: keep-all;
-      letter-spacing: -0.015em;
+      letter-spacing: 0.01em;
       max-width: 100%;
     }
 
@@ -696,16 +702,18 @@
     }
 
     .list-kanji {
+      font-family: var(--font-jp);
       font-size: 25px;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.25;
       word-break: keep-all;
     }
 
     .list-reading {
+      font-family: var(--font-jp);
       font-size: 19px;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--primary);
       line-height: 1.3;
     }
@@ -746,32 +754,6 @@
 
     .mini-speak-btn:active {
       transform: scale(0.92);
-    }
-
-    /* 1.5x enlarged star buttons in list view (51px x 51px) */
-    .list-star-btn {
-      width: 51px;
-      height: 51px;
-      border-radius: 14px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      color: #94a3b8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-    }
-
-    .list-star-btn:active {
-      transform: scale(0.92);
-    }
-
-    .list-star-btn.on {
-      color: var(--amber);
-      background: var(--amber-soft);
-      border-color: var(--amber-border);
     }
 
     .empty-box {
@@ -858,9 +840,7 @@
               <span id="progressPill" class="progress-pill">1 / 351</span>
               <button type="button" id="resetPosBtn" class="icon-btn" title="처음 단어로" aria-label="처음 단어로">↺</button>
             </div>
-            <div class="card-top-right">
-              <div id="cardStars" class="star-group" aria-label="별 난이도 즐겨찾기"></div>
-            </div>
+            <div class="card-top-right" id="cardStars"></div>
           </div>
 
           <div class="card-center">
@@ -981,6 +961,7 @@
       let audioCtx = null;
       let wakeLockSentinel = null;
       let userInteracted = false;
+      let pendingSavedChapter = null;
       let toastTimer = null;
       let cachedJaVoice = null;
 
@@ -1207,7 +1188,9 @@
       }
 
       function parseCsvText(csvText) {
-        const lines = String(csvText || '').split(/\r?\n/).filter(l => l.trim().length > 0);
+        // Strip leading UTF-8 BOM if present
+        const normalized = String(csvText || '').replace(/^\uFEFF/, '');
+        const lines = normalized.split(/\r?\n/).filter(l => l.trim().length > 0);
         if (lines.length < 2) throw new Error('CSV empty');
         const header = parseCsvLine(lines[0]).map(h => h.toLowerCase());
         const colIdx = {
@@ -1329,10 +1312,17 @@
           const currentWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
           setDataset(fetchedWords, true);
 
-          if (!isValidChapterKey(state.chapter)) {
+          let keepId = currentWordId;
+          // Restore saved chapter that wasn't available in offline fallback (e.g., DAY 28+)
+          if (!userInteracted && pendingSavedChapter && isValidChapterKey(pendingSavedChapter)) {
+            state.chapter = pendingSavedChapter;
+            pendingSavedChapter = null;
+            keepId = null;
+          } else if (!isValidChapterKey(state.chapter)) {
             state.chapter = 'ALL';
           }
-          buildDeck(currentWordId);
+
+          buildDeck(keepId);
           renderAll();
           setSyncBadge('live', `시트 연동 (${WORDS.length})`);
 
@@ -1407,7 +1397,8 @@
 
         let ch = raw.chapter;
         if (ch === 'FAV') ch = 'FAV1';
-        clean.chapter = isValidChapterKey(ch) ? ch : 'ALL';
+        clean.rawChapter = typeof ch === 'string' && ch.trim() ? ch.trim() : 'ALL';
+        clean.chapter = isValidChapterKey(clean.rawChapter) ? clean.rawChapter : 'ALL';
 
         // Migrate legacy favorites array -> favLevels (level 1) and preserve existing favLevels
         const favLevels = {};
@@ -1528,6 +1519,12 @@
 
       function applySavedState(clean) {
         if (!clean) return;
+        if (clean.rawChapter && !isValidChapterKey(clean.rawChapter)) {
+          pendingSavedChapter = clean.rawChapter;
+        } else {
+          pendingSavedChapter = null;
+        }
+
         state.chapter = clean.chapter;
         state.chapterPos = clean.chapterPos;
         state.chapterOrder = clean.chapterOrder;
@@ -1611,7 +1608,7 @@
         }
       }
 
-      /* ---------------- Audio & Speech (Mobile Web Speech API) ---------------- */
+      /* ---------------- Audio & Speech (Pure Hiragana Web Speech API) ---------------- */
       function unlockAudioSync() {
         try {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -1728,21 +1725,10 @@
         return String(text || '').replace(/\s*\/\s*/g, '、');
       }
 
-      // 읽는 법이 복수인 소수 예외 단어만 히라가나로 지정
-      const SPEECH_EXCEPTIONS = {
-        '明日': 'あす'
-      };
-
       function getSpeechText(word) {
         if (!word) return '';
         if (typeof word === 'string') return formatForSpeech(word);
-        const kanji = String(word.kanji || '').trim();
-        if (kanji && kanji !== '-') {
-          if (SPEECH_EXCEPTIONS[kanji]) {
-            return formatForSpeech(SPEECH_EXCEPTIONS[kanji]);
-          }
-          return formatForSpeech(kanji);
-        }
+        // Always speak pure hiragana reading
         return formatForSpeech(word.reading || '');
       }
 
@@ -1755,6 +1741,10 @@
         cancelSpeechSafe();
 
         const spokenText = getSpeechText(wordOrText);
+        if (!spokenText) {
+          if (sessionId === playSessionId && typeof onDone === 'function') onDone();
+          return;
+        }
 
         speakDelayTimer = setTimeout(() => {
           if (sessionId !== playSessionId) return;
@@ -1796,7 +1786,7 @@
               onDone();
             }
           }
-        }, 120);
+        }, 100);
       }
 
       function setStatus(isLive, text) {
@@ -1817,7 +1807,7 @@
           : `전체 반복 (${singleWordRepeatCount + 1}/${state.allRepeatCount}회)`;
         setStatus(true, `${modeLabel} · 간격 ${state.intervalSec}초`);
 
-        speakReading(word, sessionId, () => {
+        speakReading(word.reading, sessionId, () => {
           if (!state.isPlaying || sessionId !== playSessionId) return;
 
           repeatTimer = setTimeout(() => {
@@ -1878,7 +1868,7 @@
         if (wasPlaying) stopPlayback();
         playSessionId += 1;
         const sid = playSessionId;
-        speakReading(word, sid, () => {});
+        speakReading(word.reading, sid, () => {});
       }
 
       function stepWord(delta) {
@@ -1894,44 +1884,41 @@
           runPlayCycle(playSessionId);
         }
       }
-      /* ---------------- Star UI Builder (Fixed 3 stars, Step-up / Step-down by 1) ---------------- */
-      function createStarButtonsFragment(wordId, btnClass) {
-        const level = getStarLevel(wordId);
-        // Always show 3 static stars:
-        // Level 0 -> ☆ ☆ ☆
-        // Level 1 -> ★ ☆ ☆
-        // Level 2 -> ★ ★ ☆
-        // Level 3 -> ★ ★ ★
-        const totalSlots = 3;
-        const frag = document.createDocumentFragment();
 
-        for (let slot = 1; slot <= totalSlots; slot++) {
-          const isOn = slot <= level;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `${btnClass} ${isOn ? 'on' : 'off'}`;
-          btn.dataset.starAction = isOn ? 'down' : 'up';
-          btn.dataset.wordId = String(wordId);
-          btn.textContent = isOn ? '★' : '☆';
-          btn.setAttribute(
-            'aria-label',
-            isOn
-              ? (level === 1 ? '별 해제' : `별 ${level - 1}단계로 내리기`)
-              : `별 ${level + 1}단계로 올리기`
-          );
-          frag.appendChild(btn);
+      /* ---------------- Unified 1-Chunk Star Cycle Button (Right-to-Left Fill) ---------------- */
+      function createUnifiedStarButton(wordId, isList) {
+        const level = getStarLevel(wordId);
+        // Right-to-left fill order:
+        // Level 0 -> ☆ ☆ ☆ (all off)
+        // Level 1 -> ☆ ☆ ★ (slot 3 on)
+        // Level 2 -> ☆ ★ ★ (slots 2, 3 on)
+        // Level 3 -> ★ ★ ★ (slots 1, 2, 3 on)
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `star-pill-btn${isList ? ' list-size' : ''}${level > 0 ? ' active' : ''}`;
+        btn.dataset.starCycle = '1';
+        btn.dataset.wordId = String(wordId);
+
+        const nextLevel = (level + 1) % 4;
+        btn.setAttribute(
+          'aria-label',
+          nextLevel === 0 ? '별 해제' : `별 ${nextLevel}단계로 변경`
+        );
+
+        for (let slot = 1; slot <= 3; slot++) {
+          const isOn = slot > (3 - level);
+          const span = document.createElement('span');
+          span.className = `star-glyph${isOn ? ' on' : ''}`;
+          span.textContent = isOn ? '★' : '☆';
+          btn.appendChild(span);
         }
-        return frag;
+        return btn;
       }
 
-      function handleStarChange(wordId, direction) {
+      function handleStarCycle(wordId) {
         userInteracted = true;
         const prevLevel = getStarLevel(wordId);
-        const nextLevel = direction === 'up'
-          ? Math.min(3, prevLevel + 1)
-          : Math.max(0, prevLevel - 1);
-
-        if (nextLevel === prevLevel) return;
+        const nextLevel = (prevLevel + 1) % 4;
 
         setStarLevel(wordId, nextLevel);
 
@@ -2030,7 +2017,7 @@
           els.wordReading.textContent = '';
           els.wordMain.textContent = emptyLabel;
           els.wordMain.style.fontSize = '24px';
-          els.wordMeaning.textContent = '카드 상단의 ☆ 버튼을 눌러 별을 추가해 보세요.';
+          els.wordMeaning.textContent = '카드 상단의 ☆☆☆ 버튼을 눌러 별을 추가해 보세요.';
           els.wordMeaning.classList.remove('hidden-text');
           return;
         }
@@ -2041,12 +2028,12 @@
         const mainText = hasKanji ? word.kanji : word.reading;
 
         els.progressPill.textContent = `${currentIndex + 1} / ${currentDeck.length}`;
-        els.cardStars.appendChild(createStarButtonsFragment(word.id, 'star-btn'));
+        els.cardStars.appendChild(createUnifiedStarButton(word.id, false));
 
         els.wordMain.textContent = mainText;
         if (mainText.length >= 10) {
           els.wordMain.style.fontSize = 'clamp(28px, 7.8vw, 44px)';
-        } else if (mainText.length >= 7) {
+        } else if (mainText.length >= 6) {
           els.wordMain.style.fontSize = 'clamp(35px, 10vw, 54px)';
         }
 
@@ -2079,7 +2066,7 @@
           const isFavEmpty = (state.chapter === 'FAV1' || state.chapter === 'FAV2' || state.chapter === 'FAV3') && !q;
           els.wordList.innerHTML = `<div class="empty-box">${
             isFavEmpty
-              ? '해당 별 단계에 등록된 단어가 없습니다.<br>단어의 ☆ 버튼을 눌러 추가해 보세요.'
+              ? '해당 별 단계에 등록된 단어가 없습니다.<br>단어의 ☆☆☆ 버튼을 눌러 추가해 보세요.'
               : '검색 결과가 없습니다.'
           }</div>`;
           return;
@@ -2140,7 +2127,7 @@
 
           const bottomActions = document.createElement('div');
           bottomActions.className = 'list-bottom-actions';
-          bottomActions.appendChild(createStarButtonsFragment(w.id, 'list-star-btn'));
+          bottomActions.appendChild(createUnifiedStarButton(w.id, true));
 
           row.appendChild(topDiv);
           row.appendChild(bottomActions);
@@ -2187,13 +2174,13 @@
         playTestBeep();
         const word = currentDeck[currentIndex] || WORDS[0];
         if (word) {
-          showToast(`소리 테스트: ${getSpeechText(word)}`);
+          showToast(`소리 테스트: ${word.reading}`);
           const wasPlaying = state.isPlaying;
           if (wasPlaying) stopPlayback();
           playSessionId += 1;
           const sid = playSessionId;
           setTimeout(() => {
-            speakReading(word, sid, () => {});
+            speakReading(word.reading, sid, () => {});
           }, 180);
         }
       });
@@ -2203,6 +2190,7 @@
 
       els.chapterSelect.addEventListener('change', (e) => {
         userInteracted = true;
+        pendingSavedChapter = null;
         const nextChapter = e.target.value;
         if (currentDeck[currentIndex]) {
           state.chapterPos[state.chapter] = currentDeck[currentIndex].id;
@@ -2235,18 +2223,25 @@
 
       els.toggleShuffle.addEventListener('click', () => {
         userInteracted = true;
+        const prevWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
         state.shuffled = !state.shuffled;
-        const currentId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
         if (state.shuffled) {
           delete state.chapterOrder[state.chapter];
         }
-        buildDeck(currentId);
+        buildDeck(prevWordId);
         if (state.shuffled) {
           currentIndex = 0;
         }
         saveState();
         renderAll();
         showToast(state.shuffled ? '단어 순서를 랜덤으로 섞었습니다' : '원래 순서로 돌아왔습니다');
+
+        const nextWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+        if (state.isPlaying && nextWordId !== prevWordId) {
+          singleWordRepeatCount = 0;
+          playSessionId += 1;
+          runPlayCycle(playSessionId);
+        }
       });
 
       els.prevZone.addEventListener('click', (e) => {
@@ -2275,13 +2270,12 @@
       });
 
       els.cardStars.addEventListener('click', (e) => {
-        const starBtn = e.target.closest('button[data-star-action]');
+        const starBtn = e.target.closest('button[data-star-cycle]');
         if (!starBtn) return;
         e.stopPropagation();
         const wordId = Number(starBtn.dataset.wordId);
-        const dir = starBtn.dataset.starAction;
         if (Number.isFinite(wordId)) {
-          handleStarChange(wordId, dir);
+          handleStarCycle(wordId);
         }
       });
 
@@ -2355,13 +2349,12 @@
       });
 
       els.wordList.addEventListener('click', (e) => {
-        const starBtn = e.target.closest('button[data-star-action]');
+        const starBtn = e.target.closest('button[data-star-cycle]');
         if (starBtn) {
           e.stopPropagation();
           const wordId = Number(starBtn.dataset.wordId);
-          const dir = starBtn.dataset.starAction;
           if (Number.isFinite(wordId)) {
-            handleStarChange(wordId, dir);
+            handleStarCycle(wordId);
           }
           return;
         }
