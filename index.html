@@ -44,15 +44,10 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      height: 100dvh;
-      overflow: hidden;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Meiryo", sans-serif;
       overscroll-behavior: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -61,37 +56,23 @@
       touch-action: manipulation;
     }
 
-    input, textarea, select {
-      user-select: auto;
-      -webkit-user-select: auto;
-    }
-
     .app {
-      position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
       display: flex;
       flex-direction: column;
-      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
       max-width: 560px;
-      height: 100%;
-      height: 100dvh;
       margin: 0 auto;
-      overflow: hidden;
-      background: var(--bg);
       padding-top: env(safe-area-inset-top, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
-      padding-left: env(safe-area-inset-left, 0px);
     }
 
-    /* Header (fixed inside non-scrolling shell) */
+    /* Header */
     .header {
-      flex-shrink: 0;
+      position: sticky;
+      top: 0;
       z-index: 30;
-      background: rgba(248, 250, 252, 0.96);
+      background: rgba(248, 250, 252, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding: 10px 14px 8px;
@@ -261,9 +242,8 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 10px 14px 14px;
+      padding: 12px 14px 16px;
       min-height: 0;
-      overflow: hidden;
     }
 
     .view {
@@ -271,24 +251,22 @@
       flex: 1;
       flex-direction: column;
       min-height: 0;
-      overflow: hidden;
     }
 
     .view.active {
       display: flex;
     }
 
-    /* Study View (Locked single-screen layout) */
+    /* Study View */
     .study-view {
-      gap: 10px;
+      gap: 12px;
       justify-content: space-between;
-      overflow: hidden;
     }
 
     .word-card {
       position: relative;
-      flex: 1 1 0;
-      min-height: 0;
+      flex: 1;
+      min-height: 330px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -342,7 +320,6 @@
     /* Card Top Bar */
     .card-top {
       position: relative;
-      flex-shrink: 0;
       z-index: 20;
       display: flex;
       align-items: center;
@@ -434,15 +411,13 @@
       position: relative;
       z-index: 5;
       flex: 1;
-      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8px 20px;
-      gap: 8px;
-      overflow: hidden;
+      padding: 10px 24px;
+      gap: 10px;
       pointer-events: none;
     }
 
@@ -474,14 +449,13 @@
     }
 
     .word-meaning {
-      margin-top: 4px;
-      font-size: clamp(19px, 5vw, 26px);
+      margin-top: 6px;
+      font-size: clamp(22px, 5.5vw, 26px);
       font-weight: 600;
       color: var(--text-sub);
-      line-height: 1.38;
+      line-height: 1.42;
       word-break: keep-all;
-      overflow-wrap: anywhere;
-      min-height: 30px;
+      min-height: 36px;
       max-width: 100%;
       transition: opacity 0.15s ease;
     }
@@ -493,13 +467,12 @@
     /* Card Bottom Play Button */
     .card-bottom {
       position: relative;
-      flex-shrink: 0;
       z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      padding: 6px 16px 14px;
+      padding: 8px 16px 16px;
       pointer-events: none;
     }
 
@@ -556,14 +529,13 @@
 
     /* Bottom Controls Panel */
     .controls-panel {
-      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 11px 12px;
+      padding: 12px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -627,14 +599,12 @@
       display: flex;
     }
 
-    /* List View (Search & header fixed; only .word-list scrolls) */
+    /* List View */
     .list-view {
       gap: 10px;
-      overflow: hidden;
     }
 
     .list-top {
-      flex-shrink: 0;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -666,16 +636,10 @@
     }
 
     .word-list {
-      flex: 1;
-      min-height: 0;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      touch-action: pan-y;
-      padding-bottom: 18px;
+      padding-bottom: 14px;
     }
 
     .list-item {
@@ -848,156 +812,6 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
-
-    /* Compact viewport heights (iPad Split View, landscape, expanded '전체 단어 반복') */
-    @media (max-height: 760px) {
-      .header {
-        padding: 7px 12px 6px;
-      }
-      .header-top {
-        margin-bottom: 5px;
-      }
-      .tabs {
-        margin-bottom: 6px;
-        padding: 3px;
-      }
-      .tab-btn {
-        padding: 6px 6px;
-        font-size: 13px;
-      }
-      .toolbar {
-        gap: 5px;
-      }
-      .chapter-select {
-        padding: 7px 34px 7px 10px;
-        font-size: 13px;
-      }
-      .toggle-chip {
-        padding: 5px 4px;
-        font-size: 11.5px;
-      }
-      .main {
-        padding: 8px 12px 10px;
-      }
-      .study-view {
-        gap: 8px;
-      }
-      .card-top {
-        padding: 8px 10px 2px;
-      }
-      .star-cycle-btn {
-        min-width: 110px;
-        height: 40px;
-        padding: 0 10px;
-      }
-      .star-glyph {
-        font-size: 22px;
-      }
-      .card-center {
-        padding: 4px 16px;
-        gap: 5px;
-      }
-      .word-reading {
-        font-size: clamp(18px, 4.8vw, 23px);
-        min-height: 24px;
-      }
-      .word-main {
-        font-size: clamp(38px, 11vw, 56px);
-      }
-      .word-meaning {
-        margin-top: 2px;
-        font-size: clamp(16px, 4.4vw, 21px);
-        min-height: 24px;
-        line-height: 1.32;
-      }
-      .card-bottom {
-        padding: 4px 12px 10px;
-        gap: 4px;
-      }
-      .play-btn {
-        min-width: 158px;
-        height: 42px;
-        font-size: 14.5px;
-      }
-      .controls-panel {
-        padding: 8px 10px;
-        gap: 6px;
-      }
-      .all-options-box {
-        gap: 6px;
-        padding-top: 6px;
-      }
-      .seg-btn {
-        padding: 6px 4px;
-        font-size: 12.5px;
-      }
-    }
-
-    @media (max-height: 620px) {
-      .header-top {
-        margin-bottom: 4px;
-      }
-      .brand-title {
-        font-size: 14px;
-      }
-      .sound-test-btn {
-        padding: 4px 8px;
-        font-size: 11px;
-      }
-      .word-reading {
-        font-size: clamp(16px, 4.4vw, 20px);
-        min-height: 20px;
-      }
-      .word-main {
-        font-size: clamp(30px, 9.2vw, 44px);
-      }
-      .word-meaning {
-        font-size: clamp(14.5px, 3.8vw, 18px);
-        line-height: 1.26;
-      }
-      .star-cycle-btn {
-        height: 36px;
-        min-width: 100px;
-      }
-      .star-glyph {
-        font-size: 20px;
-      }
-      .play-btn {
-        height: 38px;
-        min-width: 148px;
-        font-size: 14px;
-      }
-      .status-line {
-        font-size: 10.5px;
-      }
-      .controls-panel {
-        padding: 6px 8px;
-        gap: 5px;
-      }
-      .control-label {
-        font-size: 11.5px;
-        min-width: 52px;
-      }
-      .seg-btn {
-        padding: 5px 4px;
-        font-size: 12px;
-      }
-    }
-
-    /* Narrow Split View / Slide Over panes */
-    @media (max-width: 390px) {
-      .brand-title {
-        font-size: 13.5px;
-      }
-      .sync-badge {
-        font-size: 10px;
-        padding: 2px 6px;
-      }
-      .sound-test-btn {
-        font-size: 11px;
-        padding: 5px 8px;
-      }
     }
   </style>
 </head>
@@ -2647,9 +2461,9 @@
 
         els.wordMain.textContent = mainText;
         if (mainText.length >= 10) {
-          els.wordMain.style.fontSize = 'clamp(22px, 6.8vw, 42px)';
+          els.wordMain.style.fontSize = 'clamp(28px, 7.8vw, 44px)';
         } else if (mainText.length >= 6) {
-          els.wordMain.style.fontSize = 'clamp(28px, 8.8vw, 52px)';
+          els.wordMain.style.fontSize = 'clamp(35px, 10vw, 54px)';
         }
 
         if (hasKanji) {
@@ -3012,17 +2826,6 @@
           }
         }
       });
-
-      // Prevent iOS Safari viewport rubber-band drag everywhere except scrollable word list
-      document.addEventListener('touchmove', (e) => {
-        if (e.target && e.target.closest) {
-          const scroller = e.target.closest('.word-list');
-          if (scroller && scroller.scrollHeight > scroller.clientHeight + 1) {
-            return;
-          }
-        }
-        e.preventDefault();
-      }, { passive: false });
 
       window.addEventListener('pagehide', saveState);
       window.addEventListener('beforeunload', saveState);
