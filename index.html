@@ -667,7 +667,7 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .list-item-main {
@@ -725,13 +725,13 @@
       align-items: center;
       justify-content: flex-end;
       gap: 8px;
-      padding-top: 2px;
+      padding-top: 4px;
     }
 
     .mini-speak-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
       border: 1px solid var(--border);
       background: var(--surface-soft);
       color: var(--text-sub);
@@ -744,8 +744,8 @@
     }
 
     .mini-speak-btn svg {
-      width: 21px;
-      height: 21px;
+      width: 28px;
+      height: 28px;
       display: block;
       pointer-events: none;
     }
@@ -764,17 +764,21 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      min-width: 126px;
-      height: 50px;
-      padding: 0 14px;
-      border-radius: 14px;
+      gap: 3px;
+      min-width: 84px;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--surface-soft);
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
       transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .list-star-cycle-btn .star-glyph {
+      font-size: 17px;
     }
 
     .list-star-cycle-btn:active {
@@ -944,6 +948,10 @@
     (function () {
       'use strict';
 
+      if ('scrollRestoration' in history) {
+        try { history.scrollRestoration = 'manual'; } catch (_) {}
+      }
+
       /* ---------------- Config & Constants ---------------- */
       const SHEET_ID = '1gSdP7ANHNdeCIBhGY2qPTebrQi3jUHPS63cyH2HWHwM';
       const SHEET_NAME = 'words';
@@ -977,6 +985,7 @@
         activeTab: 'study',
         chapter: 'ALL',
         chapterPos: {},
+        listPos: {},
         chapterOrder: {},
         favLevels: {},
         hideMeaning: false,
@@ -996,6 +1005,8 @@
       let singleWordRepeatCount = 0;
       let listRepeatWordId = null;
       let userInteracted = false;
+      let userScrolledList = false;
+      let restoringListScroll = false;
 
       // Timers & Audio Engine State
       let repeatTimer = null;
@@ -1023,6 +1034,7 @@
 
       /* ---------------- DOM References ---------------- */
       const els = {
+        header: document.querySelector('.header'),
         syncBadge: document.getElementById('syncBadge'),
         soundTestBtn: document.getElementById('soundTestBtn'),
         tabStudy: document.getElementById('tabStudy'),
@@ -1379,13 +1391,17 @@
           }
 
           const prevCount = WORDS.length;
+          const prevSignature = WORDS.map(w => `${w.id}|${w.day}|${w.topic}|${w.kanji}|${w.reading}|${w.meaning}`).join('\n');
           const currentWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
           setDataset(fetchedWords, true);
+          const nextSignature = WORDS.map(w => `${w.id}|${w.day}|${w.topic}|${w.kanji}|${w.reading}|${w.meaning}`).join('\n');
+          const datasetChanged = prevSignature !== nextSignature;
 
           if (listRepeatWordId !== null && !WORD_MAP.has(listRepeatWordId)) {
             stopListRepeat();
           }
 
+          let chapterRestored = false;
           if (!userInteracted && pendingSavedChapter && isValidChapterKey(pendingSavedChapter)) {
             const canUsePending =
               (pendingSavedChapter === 'FAV1' && countByMinStar(1) > 0) ||
@@ -1395,6 +1411,7 @@
             if (canUsePending) {
               state.chapter = pendingSavedChapter;
               pendingSavedChapter = null;
+              chapterRestored = true;
               buildDeck();
             } else {
               pendingSavedChapter = null;
@@ -1403,11 +1420,19 @@
           } else {
             if (!isValidChapterKey(state.chapter)) {
               state.chapter = 'ALL';
+              chapterRestored = true;
             }
-            buildDeck(currentWordId);
+            if (datasetChanged || chapterRestored || isManual) {
+              buildDeck(currentWordId);
+            }
           }
 
-          renderAll();
+          if (datasetChanged || chapterRestored || isManual) {
+            renderAll();
+            if (!userInteracted && !userScrolledList && state.activeTab === 'list') {
+              scrollToRememberedListWord();
+            }
+          }
           setSyncBadge('live', `시트 연동 (${WORDS.length})`);
 
           if (isManual) {
@@ -1466,8 +1491,10 @@
           .filter(id => Number.isFinite(id) && getStarLevel(id) >= 1);
 
         return {
+          activeTab: state.activeTab,
           chapter: state.chapter,
           chapterPos: state.chapterPos,
+          listPos: state.listPos,
           chapterOrder: state.chapterOrder,
           favLevels: state.favLevels,
           favorites: favIds,
@@ -1485,6 +1512,8 @@
       function sanitizeSavedState(raw) {
         if (!raw || typeof raw !== 'object') return null;
         const clean = {};
+
+        clean.activeTab = raw.activeTab === 'list' ? 'list' : 'study';
 
         let ch = typeof raw.chapter === 'string' ? raw.chapter.trim() : 'ALL';
         if (ch === 'FAV') ch = 'FAV1';
@@ -1514,6 +1543,15 @@
             const mappedKey = k === 'FAV' ? 'FAV1' : k;
             const id = Number(raw.chapterPos[k]);
             if (Number.isFinite(id) && id > 0) clean.chapterPos[mappedKey] = id;
+          }
+        }
+
+        clean.listPos = {};
+        if (raw.listPos && typeof raw.listPos === 'object') {
+          for (const k of Object.keys(raw.listPos)) {
+            const mappedKey = k === 'FAV' ? 'FAV1' : k;
+            const id = Number(raw.listPos[k]);
+            if (Number.isFinite(id) && id > 0) clean.listPos[mappedKey] = id;
           }
         }
 
@@ -1604,7 +1642,9 @@
 
       function applySavedState(clean) {
         if (!clean) return;
+        state.activeTab = clean.activeTab;
         state.chapterPos = clean.chapterPos;
+        state.listPos = clean.listPos;
         state.chapterOrder = clean.chapterOrder;
         state.favLevels = clean.favLevels;
         state.hideMeaning = clean.hideMeaning;
@@ -2427,9 +2467,18 @@
 
         const isFavChapter = state.chapter === 'FAV1' || state.chapter === 'FAV2' || state.chapter === 'FAV3';
         if (isFavChapter) {
+          const prevDeckIdx = currentDeck.findIndex(w => w.id === wordId);
           const keepId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
           const prevIdx = currentIndex;
           buildDeck(keepId, prevIdx);
+          if (Number(state.listPos[state.chapter]) === wordId && !currentDeck.some(w => w.id === wordId)) {
+            if (currentDeck.length > 0) {
+              const fallbackRowIdx = prevDeckIdx >= 0 ? Math.min(prevDeckIdx, currentDeck.length - 1) : 0;
+              state.listPos[state.chapter] = currentDeck[fallbackRowIdx].id;
+            } else {
+              delete state.listPos[state.chapter];
+            }
+          }
           if (listRepeatWordId !== null && !currentDeck.some(w => w.id === listRepeatWordId)) {
             stopListRepeat();
           }
@@ -2445,7 +2494,22 @@
         saveState();
         renderChapterDropdown();
         renderCard();
-        if (state.activeTab === 'list') renderList();
+        if (state.activeTab === 'list') {
+          if (isFavChapter) {
+            renderList();
+          } else {
+            const targetBtn = els.wordList.querySelector(`.list-star-cycle-btn[data-id="${wordId}"]`);
+            if (targetBtn) {
+              renderStarButtonContent(targetBtn, nextLevel);
+              const highlightId = getRememberedListWordId();
+              els.wordList.querySelectorAll('.list-item').forEach(row => {
+                row.classList.toggle('current', Number(row.dataset.id) === highlightId);
+              });
+            } else {
+              renderList();
+            }
+          }
+        }
       }
 
       /* ---------------- Render Functions ---------------- */
@@ -2580,13 +2644,13 @@
           return;
         }
 
-        const currentWordId = currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+        const highlightWordId = getRememberedListWordId();
         const frag = document.createDocumentFragment();
 
         for (const w of filtered) {
           const hasKanji = w.kanji && w.kanji !== '-';
           const row = document.createElement('div');
-          row.className = 'list-item' + (w.id === currentWordId ? ' current' : '');
+          row.className = 'list-item' + (w.id === highlightWordId ? ' current' : '');
           row.dataset.id = String(w.id);
 
           const topDiv = document.createElement('div');
@@ -2656,24 +2720,78 @@
         els.wordList.appendChild(frag);
       }
 
-      function switchTab(tab) {
-        state.activeTab = tab;
-        const isStudy = tab === 'study';
+      function getRememberedListWordId() {
+        const savedId = Number(state.listPos[state.chapter]);
+        if (Number.isFinite(savedId) && savedId > 0 && currentDeck.some(w => w.id === savedId)) {
+          return savedId;
+        }
+        return currentDeck[currentIndex] ? currentDeck[currentIndex].id : null;
+      }
+
+      function rememberListWord(wordId) {
+        if (!Number.isFinite(wordId) || wordId <= 0) return;
+        state.listPos[state.chapter] = wordId;
+        els.wordList.querySelectorAll('.list-item').forEach(row => {
+          row.classList.toggle('current', Number(row.dataset.id) === wordId);
+        });
+        saveState();
+      }
+
+      function scrollToRememberedListWord() {
+        if (state.activeTab !== 'list') return;
+        if ((state.searchQuery || '').trim()) return;
+        const targetId = getRememberedListWordId();
+        restoringListScroll = true;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (state.activeTab !== 'list') {
+              restoringListScroll = false;
+              return;
+            }
+            if (!targetId) {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            } else {
+              const targetEl = els.wordList.querySelector(`.list-item[data-id="${targetId}"]`);
+              if (!targetEl || targetEl === els.wordList.firstElementChild) {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+              } else {
+                const headerH = els.header ? els.header.getBoundingClientRect().height : 0;
+                const rect = targetEl.getBoundingClientRect();
+                const targetTop = Math.max(0, window.scrollY + rect.top - headerH - 12);
+                window.scrollTo({ top: targetTop, behavior: 'auto' });
+              }
+            }
+            setTimeout(() => { restoringListScroll = false; }, 120);
+          });
+        });
+      }
+
+      function syncTabUI() {
+        const isStudy = state.activeTab !== 'list';
         els.tabStudy.classList.toggle('active', isStudy);
         els.tabStudy.setAttribute('aria-selected', String(isStudy));
         els.tabList.classList.toggle('active', !isStudy);
         els.tabList.setAttribute('aria-selected', String(!isStudy));
         els.studyView.classList.toggle('active', isStudy);
         els.listView.classList.toggle('active', !isStudy);
-        if (!isStudy) {
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab === 'list' ? 'list' : 'study';
+        syncTabUI();
+        saveState();
+        if (state.activeTab === 'list') {
           renderList();
+          scrollToRememberedListWord();
         } else {
           if (listRepeatWordId !== null) stopListRepeat();
           renderCard();
+          window.scrollTo({ top: 0, behavior: 'auto' });
         }
       }
 
       function renderAll() {
+        syncTabUI();
         renderChapterDropdown();
         renderToggles();
         renderControls();
@@ -2707,8 +2825,14 @@
         }, 220);
       });
 
-      els.tabStudy.addEventListener('click', () => switchTab('study'));
-      els.tabList.addEventListener('click', () => switchTab('list'));
+      els.tabStudy.addEventListener('click', () => {
+        userInteracted = true;
+        switchTab('study');
+      });
+      els.tabList.addEventListener('click', () => {
+        userInteracted = true;
+        switchTab('list');
+      });
 
       els.chapterSelect.addEventListener('change', (e) => {
         userInteracted = true;
@@ -2722,6 +2846,9 @@
         buildDeck();
         saveState();
         renderAll();
+        if (state.activeTab === 'list') {
+          scrollToRememberedListWord();
+        }
       });
 
       els.toggleMeaning.addEventListener('click', () => {
@@ -2730,7 +2857,11 @@
         saveState();
         renderToggles();
         renderCard();
-        if (state.activeTab === 'list') renderList();
+        if (state.activeTab === 'list') {
+          els.wordList.querySelectorAll('.list-meaning').forEach(el => {
+            el.classList.toggle('list-hidden', state.hideMeaning);
+          });
+        }
       });
 
       els.toggleFurigana.addEventListener('click', () => {
@@ -2739,7 +2870,11 @@
         saveState();
         renderToggles();
         renderCard();
-        if (state.activeTab === 'list') renderList();
+        if (state.activeTab === 'list') {
+          els.wordList.querySelectorAll('.list-reading').forEach(el => {
+            el.classList.toggle('list-hidden', state.hideFurigana);
+          });
+        }
       });
 
       els.toggleShuffle.addEventListener('click', () => {
@@ -2876,8 +3011,10 @@
           const id = Number(actionBtn.dataset.id);
           if (!Number.isFinite(id) || id <= 0) return;
           if (actionBtn.dataset.action === 'cycle-star') {
+            state.listPos[state.chapter] = id;
             cycleStarLevel(id);
           } else if (actionBtn.dataset.action === 'speak') {
+            rememberListWord(id);
             const word = WORD_MAP.get(id);
             if (word) toggleListWordRepeat(word);
           }
@@ -2890,9 +3027,9 @@
         const id = Number(row.dataset.id);
         const idx = currentDeck.findIndex(w => w.id === id);
         if (idx >= 0) {
+          state.listPos[state.chapter] = id;
           currentIndex = idx;
           singleWordRepeatCount = 0;
-          saveState();
           switchTab('study');
           startPlayback();
         }
@@ -2908,6 +3045,12 @@
           }
         }
       });
+
+      window.addEventListener('scroll', () => {
+        if (state.activeTab === 'list' && !restoringListScroll) {
+          userScrolledList = true;
+        }
+      }, { passive: true });
 
       window.addEventListener('pagehide', saveState);
       window.addEventListener('beforeunload', saveState);
@@ -2934,6 +3077,9 @@
       const syncSavedAt = loadSyncState();
       buildDeck();
       renderAll();
+      if (state.activeTab === 'list') {
+        scrollToRememberedListWord();
+      }
 
       loadFromIDB().then(raw => {
         if (userInteracted || !raw) return;
@@ -2942,6 +3088,9 @@
           applySavedState(clean);
           buildDeck();
           renderAll();
+          if (state.activeTab === 'list') {
+            scrollToRememberedListWord();
+          }
         }
       });
 
